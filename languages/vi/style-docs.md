@@ -20,6 +20,19 @@ Văn bản cho người đọc mà viết theo mức Strict sẽ nghe như văn 
 
 Có bốn điều mức tự nhiên vẫn giữ nghiêm như mức Strict: không đổi phỏng đoán thành khẳng định ("có thể" vẫn là "có thể"), không thêm thông tin, không dùng từ quảng cáo, viết đủ dấu.
 
+## Kiểm tra trước khi báo xong
+
+Linter chỉ bắt được một phần nhỏ các lỗi trong tài liệu này. Một trang qua được linter vẫn có thể mắc cả chục lỗi mà chỉ người đọc mới thấy. Vì vậy sau khi viết hoặc sửa, hãy đọc lại từng câu và trả lời các câu hỏi sau. Mỗi câu hỏi ứng với một nguyên tắc, không chỉ với các ví dụ trong bảng.
+
+1. Câu đầu của trang có nói trang bàn về cái gì và kết luận là gì không?
+2. Người đọc chưa từng xem code có hiểu mọi từ trong câu này không? Từ nào chưa giải thích, từ nào là tên trong code, từ nào do mình tự đặt hoặc tự viết tắt?
+3. Mỗi thứ được nhắc tới có được gọi bằng đúng tên của nó không? Các cụm như "hai hướng kia", "cách đang dùng", "như bây giờ", "cái trên" bắt người đọc tự tìm xem đang nói tới thứ nào.
+4. Câu này nói kết quả, hay đang giải thích cách chạy?
+5. Điều này mình đã kiểm tra trong code hoặc bằng số đo chưa, hay đang đoán?
+6. Câu này có trả lời điều người đọc hỏi không? Nếu bỏ đi thì người đọc có mất gì không?
+7. Câu này mô tả trạng thái hiện tại, hay đang kể lịch sử, tiến độ, ngày tháng?
+8. Chữ trong sơ đồ và bảng đã được rà theo đúng các câu hỏi trên chưa?
+
 ## 1. Thuật ngữ: tiếng Anh khi nói về kỹ thuật
 
 Nguyên tắc: **khi nói về kỹ thuật thì dùng thuật ngữ tiếng Anh, còn trong câu thường thì từ tiếng Việt cũng được.**
@@ -280,7 +293,8 @@ theo `~/.claude/skills/asd-ste100/languages/vi/style-docs.md`:
   cách nào, phần nào chưa kiểm chứng và bước nào đã bỏ qua.
 - Sau khi viết mới hoặc sửa một tài liệu, tự kiểm tra trước khi báo xong: chạy
   `python3 ~/.claude/skills/asd-ste100/scripts/ste-lint.py --lang vi --profile docs <file>`,
-  rồi đọc lại phần vừa viết theo bảng "Những chỗ gượng hay gặp" và mục "Lỗi về nội dung".
+  rồi đọc lại từng câu theo 8 câu hỏi ở mục "Kiểm tra trước khi báo xong". Linter qua không có
+  nghĩa là tài liệu đạt: phần lớn lỗi chỉ thấy được khi đọc lại. Rà cả chữ trong sơ đồ và bảng.
   Sửa một câu cũng phải kiểm tra, và kiểm tra cả những chỗ khác trong file có cùng lỗi.
 - Không áp dụng cho chuỗi giao diện app: app có quy ước riêng.
 ```

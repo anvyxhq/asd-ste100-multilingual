@@ -189,6 +189,11 @@ VI_RULES = [
                 r"|\d{1,2}(?=\s*(?:[:.,)\]](?!\d)|[—–-]\s|$|(?i:là|thì|và|hoặc|hay|sẽ|có|không|cũng|vẫn|dùng|nhanh|chậm|tốt|rẻ|đắt)(?![\wÀ-ỹ]))))"),
      "Nhãn chữ cái hoặc số không cho biết đây là cách nào. Đặt cho mỗi cách một tên bằng danh từ nói rõ nội dung "
      "(\"cách dùng cache\", \"phương án tách service\") rồi dùng đúng tên đó trong cả tài liệu."),
+    # "hai hướng kia", "hướng đang dùng": a pointer in place of the name. Same house rule.
+    ("opaque-label", "advisory",
+     re.compile(r"(?<![\wÀ-ỹ])(?i:(?:(?:hai|ba|bốn|các|những|\d+) )?(?:hướng|cách|phương án|lựa chọn|giải pháp)"
+                r" (?:kia|còn lại|đang dùng|hiện tại))(?![\wÀ-ỹ])"),
+     "Cụm này không cho biết đang nói tới cách nào. Gọi mỗi cách bằng đúng tên đã đặt cho nó."),
     # Administrative-report wording. Each phrase is in 0 or 1 of 108 hand-written developer articles.
     ("officialese", "advisory",
      re.compile(r"\b(?:cơ bản (?:đã )?hoàn thành|về cơ bản|tích cực triển khai|đang tích cực|kịp thời|đẩy mạnh"
@@ -2915,6 +2920,9 @@ def selftest():
     assert [(f["rule"], f["match"]) for f in findings] == [
         ("opaque-label", "Cách A"), ("opaque-label", "Phương án 2"),
         ("opaque-label", "option B"), ("opaque-label", "cách 1")], findings
+    findings, _ = lint("Hướng chờ scan xong luôn kịp, còn hai hướng kia có thể không kịp. Không thay hướng đang dùng.", lang="vi")
+    assert [f["match"] for f in findings] == ["hai hướng kia", "hướng đang dùng"], findings
+    assert lint("Cách này nhanh hơn. Đi theo hướng đó. Cách dùng cache hiện tại vẫn ổn định.", lang="vi")[0] == []
     findings, _ = lint("Nội dung gồm: cài đặt, cấu hình. Tài liệu này trình bày cách deploy (xem mục 4).", lang="vi")
     assert [f["rule"] for f in findings] == ["meta-sentence"] * 3, findings
     assert lint('Xem mục "Độ dài câu". Nội dung file gồm ba dòng. Tài liệu này dùng cho đội backend. Bài viết này sẽ giới thiệu SwiftUI.', lang="vi")[0] == []
