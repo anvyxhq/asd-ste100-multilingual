@@ -160,7 +160,7 @@ Các lỗi dưới đây đều do người đọc thật chỉ ra, phần lớn
 | Tiêu đề không nói phạm vi | "Các bước kiểm tra" | "Các bước kiểm tra khi đăng nhập" |
 | Tả một thành phần bằng cách nó chạy, không nói việc nó làm | "Health check: mỗi 30 giây, rất nhẹ. Lỗi 3 lần liền thì restart container." | Câu đầu nói nó làm gì, bằng lời thường: "Health check: phát hiện service bị treo." Tần suất, ngưỡng và cơ chế để sau, và chỉ viết khi người đọc cần. |
 | Các mục ngang hàng tả lệch kiểu | Một mục tả bằng cơ chế ("mỗi 30 giây, lỗi 3 lần thì restart"), mục bên cạnh tả bằng thời gian chạy ("chạy khoảng 2 phút mỗi đêm") | Các mục ngang hàng dùng chung một khuôn câu: "Health check: phát hiện service bị treo." và "Backup đêm: sao lưu database." Người đọc so được ngay chỗ khác nhau. |
-| Câu tự nói về tài liệu | "Tài liệu này gồm 5 phần.", "Nội dung gồm: …", "(xem mục 4)" | Bỏ câu đó. Trang mục lục chỉ cần danh sách các trang. Khi cần dẫn sang chỗ khác thì gọi tên mục, không gọi số. |
+| Câu tự nói về tài liệu | "Tài liệu này gồm 5 phần.", "Nội dung gồm: …", "(xem mục 4)" | Bỏ câu kể lại cấu trúc. Khi cần dẫn sang chỗ khác thì gọi tên mục, không gọi số. Trang tổng của một bộ tài liệu thì vẫn cần phần tổng quan và mục đích: chủ đề là gì, viết cho ai, người đọc tìm được câu trả lời cho những câu hỏi nào. |
 
 Câu giải thích cơ chế không sai, nhưng nó bắt người đọc tự ghép nhiều mảnh mới hiểu chuyện gì xảy ra. Hãy tự hỏi: người đọc cần biết điều gì để quyết định? Viết điều đó trước. Từ viết tắt tự đặt cũng làm câu khó hơn, nên viết đủ cả từ.
 
@@ -272,7 +272,8 @@ theo `~/.claude/skills/asd-ste100/languages/vi/style-docs.md`:
   trong cả tài liệu. Chỉ đánh số các bước phải làm theo thứ tự.
 - Nói kết quả hoặc hậu quả trước, cơ chế để sau và chỉ viết khi người đọc cần.
   Không dùng từ viết tắt tự đặt.
-- Không viết câu tự mô tả tài liệu ("Tài liệu này gồm...", "Nội dung gồm:", "xem mục 4").
+- Không viết câu kể lại cấu trúc tài liệu ("Tài liệu này gồm...", "Nội dung gồm:", "xem mục 4").
+  Trang tổng của một bộ tài liệu thì vẫn cần phần tổng quan và mục đích.
 - Câu đầu của tài liệu nói nó bàn về cái gì và để làm gì. Tiêu đề nói rõ phạm vi.
   Tả mỗi thành phần bằng việc nó làm trước, cách nó chạy để sau. Các mục ngang hàng dùng chung một khuôn câu.
   Tài liệu mô tả chỉ ghi trạng thái hiện tại: sự cố và tiến độ đưa vào báo cáo.
