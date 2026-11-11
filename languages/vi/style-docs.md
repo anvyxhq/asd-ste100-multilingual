@@ -28,7 +28,7 @@ Linter chỉ bắt được một phần nhỏ các lỗi trong tài liệu này
 2. Người đọc chưa từng xem code có hiểu mọi từ trong câu này không? Từ nào chưa giải thích, từ nào là tên trong code, từ nào do mình tự đặt hoặc tự viết tắt?
 3. Mỗi thứ được nhắc tới có được gọi bằng đúng tên của nó không? Các cụm như "hai hướng kia", "cách đang dùng", "như bây giờ", "cái trên" bắt người đọc tự tìm xem đang nói tới thứ nào.
 4. Câu này nói kết quả, hay đang giải thích cách chạy?
-5. Điều này mình đã kiểm tra trong code hoặc bằng số đo chưa, hay đang đoán?
+5. Điều này mình đã kiểm tra trong code hoặc bằng số đo chưa, hay đang đoán? Hành vi này đã release, đang phát triển hay mới dự kiến, và câu văn có nói rõ điều đó không?
 6. Câu này có trả lời điều người đọc hỏi không? Nếu bỏ đi thì người đọc có mất gì không? Đoạn này có đang giải thích điều người đọc đã biết, hoặc điều trang khác đã giải thích không?
 7. Câu này mô tả trạng thái hiện tại, hay đang kể lịch sử, tiến độ, ngày tháng?
 8. Chữ trong sơ đồ và bảng đã được rà theo đúng các câu hỏi trên chưa?
@@ -156,7 +156,7 @@ Các lỗi dưới đây đều do người đọc thật chỉ ra, phần lớn
 | Vào thẳng chi tiết khi chưa nói tài liệu bàn về cái gì | Trang mở bằng mục "Khi cache hết hạn thì service làm gì", trong khi người đọc chưa biết cache nào | Câu đầu nêu đối tượng và mục đích: "Service lưu kết quả tìm kiếm vào cache trong 5 phút để giảm tải cho database." |
 | Dùng từ nội bộ chưa giải thích | "full sync", "cờ dirty", "có gap", "cờ dirty bật thì sync lại" | Từ nào người đọc chưa gặp thì là từ khó, dù là tiếng Anh hay tiếng Việt. Giải thích một lần ở chỗ dùng đầu tiên, hoặc thay bằng kết quả: "dữ liệu đã đổi thì sync lại". |
 | Gọi thành phần bằng tên lấy từ code | Tài liệu gọi bộ phận giới hạn số request là "Gatekeeper", vì class trong code tên là `Gatekeeper` | Gọi bằng tên mà ngành vẫn dùng: "Rate limiting". Nếu cần dẫn về code thì ghi tên code trong ngoặc, "Rate limiting (class `Gatekeeper`)", và chỉ ghi như vậy trong tài liệu nội bộ. |
-| Lẫn lịch sử vào tài liệu mô tả | Khung cảnh báo "lỗi này đã xảy ra tuần trước", dòng "Trạng thái ngày 05/03", một mục chữ nhắc lại điều sơ đồ đã thể hiện | Tài liệu mô tả chỉ ghi trạng thái hiện tại. Sự cố và tiến độ thuộc về báo cáo. Điều sơ đồ đã thể hiện thì không viết lại bằng chữ. |
+| Lẫn lịch sử vào tài liệu mô tả | Khung cảnh báo "lỗi này đã xảy ra tuần trước", dòng "Trạng thái ngày 05/03", một mục chữ nhắc lại điều sơ đồ đã thể hiện | Tài liệu mô tả chỉ ghi trạng thái hiện tại. Sự cố và tiến độ thuộc về báo cáo. Riêng việc một tính năng đã release hay còn đang phát triển thì phải ghi, vì đó là trạng thái hiện tại. Điều sơ đồ đã thể hiện thì không viết lại bằng chữ. |
 | Tiêu đề không nói phạm vi | "Các bước kiểm tra" | "Các bước kiểm tra khi đăng nhập" |
 | Tả một thành phần bằng cách nó chạy, không nói việc nó làm | "Health check: mỗi 30 giây, rất nhẹ. Lỗi 3 lần liền thì restart container." | Câu đầu nói nó làm gì, bằng lời thường: "Health check: phát hiện service bị treo." Tần suất, ngưỡng và cơ chế để sau, và chỉ viết khi người đọc cần. |
 | Các mục ngang hàng tả lệch kiểu | Một mục tả bằng cơ chế ("mỗi 30 giây, lỗi 3 lần thì restart"), mục bên cạnh tả bằng thời gian chạy ("chạy khoảng 2 phút mỗi đêm") | Các mục ngang hàng dùng chung một khuôn câu: "Health check: phát hiện service bị treo." và "Backup đêm: sao lưu database." Người đọc so được ngay chỗ khác nhau. |
@@ -174,12 +174,13 @@ Việc tự kiểm tra áp dụng cả khi sửa, không chỉ khi viết mới.
 
 ### Lỗi về nội dung
 
-Ba lỗi sau không nằm ở câu chữ mà ở điều được viết ra. Câu có trôi chảy đến đâu thì tài liệu vẫn sai hoặc thừa.
+Các lỗi sau không nằm ở câu chữ mà ở điều được viết ra. Câu có trôi chảy đến đâu thì tài liệu vẫn sai hoặc thừa.
 
 | Lỗi | Ví dụ | Cách viết |
 |---|---|---|
 | Bào chữa cho điều không ai hỏi | Người đọc chỉ hỏi "thư viện có cần quyền đọc danh bạ không". Tài liệu viết thêm: "Đây không phải theo dõi người dùng. Thư viện chỉ đọc tên, không đọc số điện thoại, nên không xác định được ai." | Chỉ trả lời câu được hỏi. Câu chống trước một lời buộc tội không ai nêu làm tài liệu dài ra, và còn gợi cho người đọc nghi ngờ đúng điều đó. |
 | Đoán mục đích từ một cái tên rồi viết như sự thật | Thấy field `retry_policy` trong response rồi viết: "Server dùng field này để quyết định số lần client thử lại." Chưa ai kiểm tra điều đó. | Chỉ viết điều đã kiểm tra. Nếu chưa rõ mục đích thì ghi đúng như vậy: "Chưa kiểm tra field này dùng để làm gì." Một câu đoán sai ở đầu trang làm sai cả trang. |
+| Viết điều đang làm hoặc dự kiến làm như điều đã có | "Khi phát hiện lỗi, service tự chuyển sang server dự phòng." Tính năng này đang phát triển, chưa release. | Tiếng Việt không chia thì, nên câu không có "đã", "đang", "sẽ" được đọc là điều đang có thật. Trước khi viết một hành vi của hệ thống, hỏi rõ nó đã release, đang phát triển hay mới dự kiến, rồi ghi đúng như vậy: "Theo thiết kế, service sẽ tự chuyển sang server dự phòng. Tính năng này đang phát triển." |
 | Viết khi chưa xác định phạm vi | Trang chỉ viết cho iOS, trong khi cả bộ tài liệu dùng chung cho iOS và Android | Trước khi viết, xác định tài liệu dành cho nền tảng nào và cho ai. Phần chung đặt lên đầu, phần riêng của từng nền tảng tách thành mục riêng. |
 
 ### Gọi tên bằng danh từ, đừng gắn nhãn A, B, C
@@ -289,6 +290,8 @@ theo `~/.claude/skills/asd-ste100/languages/vi/style-docs.md`:
   và không nhắc lại điều trang cấp trên đã giải thích. Vào thẳng phần riêng của tài liệu.
 - Không đoán mục đích từ tên field hay tên function rồi viết như sự thật. Chưa kiểm tra thì ghi
   "chưa kiểm tra".
+- Không viết điều đang phát triển hoặc dự kiến như điều đã có. Trước khi mô tả một hành vi,
+  xác định nó đã release, đang phát triển hay dự kiến, rồi ghi rõ ("Theo thiết kế...", "sẽ...").
 - Trước khi viết, xác định tài liệu dành cho nền tảng nào và cho ai. Phần chung lên đầu,
   phần riêng của từng nền tảng tách mục.
 - Bảng ưu nhược điểm: nhược điểm là hậu quả xấu cho người dùng hoặc hệ thống, không phải công sức
