@@ -155,6 +155,16 @@ Ba lỗi "từ nội bộ chưa giải thích", "tên lấy từ code" và "từ
 
 Cách tự kiểm tra: đọc to từng câu rồi tự hỏi "mình có nói câu này với đồng nghiệp không?". Nếu không thì viết lại ý đó đúng như khi nói.
 
+### Lỗi về nội dung
+
+Ba lỗi sau không nằm ở câu chữ mà ở điều được viết ra. Câu có trôi chảy đến đâu thì tài liệu vẫn sai hoặc thừa.
+
+| Lỗi | Ví dụ | Cách viết |
+|---|---|---|
+| Bào chữa cho điều không ai hỏi | Người đọc chỉ hỏi "thư viện có cần quyền đọc danh bạ không". Tài liệu viết thêm: "Đây không phải theo dõi người dùng. Thư viện chỉ đọc tên, không đọc số điện thoại, nên không xác định được ai." | Chỉ trả lời câu được hỏi. Câu chống trước một lời buộc tội không ai nêu làm tài liệu dài ra, và còn gợi cho người đọc nghi ngờ đúng điều đó. |
+| Đoán mục đích từ một cái tên rồi viết như sự thật | Thấy field `retry_policy` trong response rồi viết: "Server dùng field này để quyết định số lần client thử lại." Chưa ai kiểm tra điều đó. | Chỉ viết điều đã kiểm tra. Nếu chưa rõ mục đích thì ghi đúng như vậy: "Chưa kiểm tra field này dùng để làm gì." Một câu đoán sai ở đầu trang làm sai cả trang. |
+| Viết khi chưa xác định phạm vi | Trang chỉ viết cho iOS, trong khi cả bộ tài liệu dùng chung cho iOS và Android | Trước khi viết, xác định tài liệu dành cho nền tảng nào và cho ai. Phần chung đặt lên đầu, phần riêng của từng nền tảng tách thành mục riêng. |
+
 ### Gọi tên bằng danh từ, đừng gắn nhãn A, B, C
 
 Khi so sánh nhiều cách làm, AI hay đặt nhãn "Cách A", "Cách B", "Phương án 1", "Phương án 2" rồi dùng nhãn đó suốt tài liệu. Nhãn không cho biết nội dung, nên mỗi lần gặp "Cách B" người đọc phải quay lại chỗ định nghĩa để nhớ đó là cách nào. Tài liệu vì thế vừa loãng vừa khó đọc.
@@ -256,6 +266,11 @@ theo `~/.claude/skills/asd-ste100/languages/vi/style-docs.md`:
 - Gọi mỗi thành phần bằng tên mà người đọc và ngành vẫn dùng, đối chiếu với chuẩn của lĩnh vực.
   Không lấy tên class hay function làm tên trong tài liệu. Cần dẫn về code thì ghi tên code
   trong ngoặc, và chỉ ở tài liệu nội bộ.
+- Chỉ trả lời câu được hỏi. Không viết câu bào chữa cho điều không ai nêu.
+- Không đoán mục đích từ tên field hay tên function rồi viết như sự thật. Chưa kiểm tra thì ghi
+  "chưa kiểm tra".
+- Trước khi viết, xác định tài liệu dành cho nền tảng nào và cho ai. Phần chung lên đầu,
+  phần riêng của từng nền tảng tách mục.
 - Bảng ưu nhược điểm: nhược điểm là hậu quả xấu cho người dùng hoặc hệ thống, không phải công sức
   làm thêm. Không có thì ghi "Không có". Đối chiếu code hoặc số đo trước khi ghi mỗi ô.
 - Báo cáo: theo `style-reports.md` cùng thư mục. Kết luận lên đầu, con số thay cho tính từ,
