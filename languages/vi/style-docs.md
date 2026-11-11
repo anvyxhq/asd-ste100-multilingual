@@ -29,7 +29,7 @@ Linter chỉ bắt được một phần nhỏ các lỗi trong tài liệu này
 3. Mỗi thứ được nhắc tới có được gọi bằng đúng tên của nó không? Các cụm như "hai hướng kia", "cách đang dùng", "như bây giờ", "cái trên" bắt người đọc tự tìm xem đang nói tới thứ nào.
 4. Câu này nói kết quả, hay đang giải thích cách chạy?
 5. Điều này mình đã kiểm tra trong code hoặc bằng số đo chưa, hay đang đoán?
-6. Câu này có trả lời điều người đọc hỏi không? Nếu bỏ đi thì người đọc có mất gì không?
+6. Câu này có trả lời điều người đọc hỏi không? Nếu bỏ đi thì người đọc có mất gì không? Đoạn này có đang giải thích điều người đọc đã biết, hoặc điều trang khác đã giải thích không?
 7. Câu này mô tả trạng thái hiện tại, hay đang kể lịch sử, tiến độ, ngày tháng?
 8. Chữ trong sơ đồ và bảng đã được rà theo đúng các câu hỏi trên chưa?
 
@@ -160,6 +160,8 @@ Các lỗi dưới đây đều do người đọc thật chỉ ra, phần lớn
 | Tiêu đề không nói phạm vi | "Các bước kiểm tra" | "Các bước kiểm tra khi đăng nhập" |
 | Tả một thành phần bằng cách nó chạy, không nói việc nó làm | "Health check: mỗi 30 giây, rất nhẹ. Lỗi 3 lần liền thì restart container." | Câu đầu nói nó làm gì, bằng lời thường: "Health check: phát hiện service bị treo." Tần suất, ngưỡng và cơ chế để sau, và chỉ viết khi người đọc cần. |
 | Các mục ngang hàng tả lệch kiểu | Một mục tả bằng cơ chế ("mỗi 30 giây, lỗi 3 lần thì restart"), mục bên cạnh tả bằng thời gian chạy ("chạy khoảng 2 phút mỗi đêm") | Các mục ngang hàng dùng chung một khuôn câu: "Health check: phát hiện service bị treo." và "Backup đêm: sao lưu database." Người đọc so được ngay chỗ khác nhau. |
+| Giải thích kiến thức nền mà người đọc đã có | Trang về cách triển khai một chuẩn mở bằng đoạn "chuẩn này là gì, ra đời để làm gì", trong khi người đọc là team đang làm theo chuẩn đó và trang cấp trên đã giải thích | Bỏ đoạn đó và vào thẳng phần riêng của trang. AI rất hay mắc lỗi này: cứ nhắc tới một chuẩn, một công nghệ hay một khái niệm là giải thích nó. Chỉ giải thích khi người đọc của trang này chưa biết, và chưa có trang nào khác giải thích. Nếu đã có thì dẫn link. |
+| Mục đích viết chung chung, không gắn với trang nào | "Người đọc tìm được câu trả lời cho 3 câu hỏi: …" rồi bên dưới là danh sách trang con tự sinh | Lập bảng: mỗi trang đi kèm các câu hỏi mà trang đó trả lời. Không ghi số lượng ("3 câu hỏi"), vì thêm một trang là con số sai. |
 | Câu tự nói về tài liệu | "Tài liệu này gồm 5 phần.", "Nội dung gồm: …", "(xem mục 4)" | Bỏ câu kể lại cấu trúc. Khi cần dẫn sang chỗ khác thì gọi tên mục, không gọi số. Trang tổng của một bộ tài liệu thì vẫn cần phần tổng quan và mục đích: chủ đề là gì, viết cho ai, người đọc tìm được câu trả lời cho những câu hỏi nào. |
 
 Câu giải thích cơ chế không sai, nhưng nó bắt người đọc tự ghép nhiều mảnh mới hiểu chuyện gì xảy ra. Hãy tự hỏi: người đọc cần biết điều gì để quyết định? Viết điều đó trước. Từ viết tắt tự đặt cũng làm câu khó hơn, nên viết đủ cả từ.
@@ -283,6 +285,8 @@ theo `~/.claude/skills/asd-ste100/languages/vi/style-docs.md`:
   Không lấy tên class hay function làm tên trong tài liệu. Cần dẫn về code thì ghi tên code
   trong ngoặc, và chỉ ở tài liệu nội bộ.
 - Chỉ trả lời câu được hỏi. Không viết câu bào chữa cho điều không ai nêu.
+- Không giải thích kiến thức nền mà người đọc đã có (chuẩn, công nghệ, khái niệm quen thuộc),
+  và không nhắc lại điều trang cấp trên đã giải thích. Vào thẳng phần riêng của tài liệu.
 - Không đoán mục đích từ tên field hay tên function rồi viết như sự thật. Chưa kiểm tra thì ghi
   "chưa kiểm tra".
 - Trước khi viết, xác định tài liệu dành cho nền tảng nào và cho ai. Phần chung lên đầu,
