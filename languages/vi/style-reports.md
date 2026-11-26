@@ -1,6 +1,6 @@
 # Viết báo cáo cụ thể bằng tiếng Việt
 
-Tài liệu này hướng dẫn cách viết bốn loại báo cáo trong nhóm phần mềm: báo cáo tiến độ, báo cáo sự cố, báo cáo kết quả kiểm thử hoặc đo hiệu năng, và báo cáo sau khi làm xong một việc. Phần câu chữ và thuật ngữ theo [`style-docs.md`](style-docs.md). Tài liệu này chỉ nói thêm về một việc: làm sao để báo cáo cụ thể.
+Tài liệu này hướng dẫn cách viết bốn loại báo cáo trong nhóm phần mềm: báo cáo tiến độ, báo cáo sự cố, báo cáo kết quả kiểm thử hoặc đo hiệu năng, và báo cáo sau khi làm xong một việc. Tài liệu cũng hướng dẫn cách viết tin nhắn xin người phụ trách quyết định. Phần câu chữ và thuật ngữ theo [`style-docs.md`](style-docs.md). Tài liệu này chỉ nói thêm về một việc: làm sao để báo cáo cụ thể.
 
 Một báo cáo cụ thể trả lời được ba câu hỏi của người đọc: chuyện gì đã xảy ra, dựa vào đâu mà biết, và tôi cần làm gì.
 
@@ -238,6 +238,36 @@ Ngoài yêu cầu, tôi đổi tên một hàm private cho dễ đọc.
 
 **Bước tiếp theo:** Chạy UI test trên thiết bị thật trước khi release.
 ```
+
+## Tin nhắn xin quyết định
+
+Loại này dùng khi bạn cần người phụ trách chọn có làm một việc hay không, thường qua chat hoặc comment trên ticket. Người đọc chỉ cần đủ thông tin để trả lời "có" hoặc "không". Vì vậy tin nhắn chỉ nói ba điều: cách làm bạn đề xuất giải quyết được gì, nó khác hệ thống hiện tại ở đâu, và với mỗi câu trả lời thì bạn sẽ làm gì.
+
+AI hay viết loại tin nhắn này như một báo cáo, vì coi người đọc là người cần thuyết phục. Ví dụ dưới đây là tin nhắn hỏi sếp có thêm bước bắt ảnh lóa hay không. Bản đầu do AI viết, bản sau do kỹ sư viết lại:
+
+```text
+Lỗi này có thể sửa bằng cách thêm một bước đo vùng sáng chói bằng xử lý ảnh, chạy song song
+với model. Hiện tại hệ thống chỉ dùng model nên không bắt được ảnh của QA. Đoạn code đo vùng
+sáng đã có sẵn và từng được dùng trước 8/2023. Em test thử thì bắt được ảnh của QA, và không
+báo nhầm thêm ảnh nào trong 108 ảnh test.
+
+Nếu anh đồng ý thêm bước này thì em sửa. Nếu không thì em comment lên ticket là lỗi do giới
+hạn của model.
+```
+
+```text
+Cái này có một cách fix là thêm một bước check bằng logic xử lý ảnh để bắt ảnh lóa rõ, hiện
+tại chỉ dùng model. Anh đồng ý thêm bước này thì em thêm, còn không thì em comment lên ticket
+là do giới hạn của model.
+```
+
+| Lỗi | Chỗ sai trong bản AI viết | Cách viết |
+|---|---|---|
+| Đưa bằng chứng khi chưa ai hỏi | "Đoạn code đo vùng sáng đã có sẵn và từng được dùng trước 8/2023", "không báo nhầm thêm ảnh nào trong 108 ảnh test" | Bỏ đi. Người đọc hỏi "làm có tốn công không?" hay "có báo nhầm không?" thì trả lời sau. |
+| Tả cơ chế thay vì kết quả | "đo vùng sáng chói bằng xử lý ảnh, chạy song song với model" | Nói bước đó bắt được gì: "để bắt ảnh lóa rõ". Giữ chữ "rõ", vì nó cho biết bước này không bắt mọi ảnh lóa. Bỏ chữ đó là hứa nhiều hơn điều làm được. |
+| Giọng văn bản trong tin nhắn chat | "Lỗi này có thể sửa bằng cách...", hai câu "Nếu anh đồng ý... Nếu không thì..." | Viết như khi nhắn đồng nghiệp: "Cái này có một cách fix là...". Gộp hai lựa chọn vào một câu: "..., còn không thì...". |
+
+Báo cáo sau khi làm xong một việc thì phải nói đã kiểm chứng bằng cách nào, vì người đọc dựa vào đó để tin rằng việc đã xong. Tin nhắn xin quyết định thì khác: người đọc chưa cần bằng chứng để trả lời "có" hay "không", nên bạn giữ bằng chứng lại cho tới khi họ hỏi.
 
 ## Thời gian và số
 

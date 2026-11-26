@@ -299,6 +299,9 @@ theo `~/.claude/skills/asd-ste100/languages/vi/style-docs.md`:
 - Báo cáo: theo `style-reports.md` cùng thư mục. Kết luận lên đầu, con số thay cho tính từ,
   mỗi việc có người phụ trách và ngày cụ thể. Khi báo "đã xong", nói rõ đã kiểm chứng bằng
   cách nào, phần nào chưa kiểm chứng và bước nào đã bỏ qua.
+- Tin nhắn xin quyết định (chat, comment trên ticket): chỉ nói cách làm đề xuất giải quyết được gì,
+  nó khác hệ thống hiện tại ở đâu, và với mỗi câu trả lời thì sẽ làm gì. Không đưa bằng chứng khi
+  chưa ai hỏi. Viết giọng nhắn đồng nghiệp, không viết giọng báo cáo.
 - Sau khi viết mới hoặc sửa một tài liệu, tự kiểm tra trước khi báo xong: chạy
   `python3 ~/.claude/skills/asd-ste100/scripts/ste-lint.py --lang vi --profile docs <file>`,
   rồi đọc lại từng câu theo 8 câu hỏi ở mục "Kiểm tra trước khi báo xong". Linter qua không có
