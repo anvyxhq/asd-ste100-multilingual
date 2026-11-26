@@ -1,6 +1,6 @@
 # Văn phong tài liệu và báo cáo tiếng Việt
 
-Tài liệu này hướng dẫn cách **viết mới hoặc viết lại** tài liệu kỹ thuật bằng tiếng Việt, ví dụ README, tài liệu thiết kế, hướng dẫn, changelog, mô tả PR, báo cáo tiến độ, báo cáo sự cố, biên bản họp.
+Tài liệu này hướng dẫn cách **viết mới hoặc viết lại** tài liệu kỹ thuật bằng tiếng Việt, ví dụ README, tài liệu thiết kế, hướng dẫn, changelog, mô tả PR, báo cáo tiến độ, báo cáo sự cố, biên bản họp. Các quy tắc ở đây cũng dùng cho tin nhắn chat và comment trên ticket.
 
 Người đọc là lập trình viên, kỹ sư, PM, QA người Việt. Họ đọc thuật ngữ tiếng Anh hằng ngày. Vì vậy văn bản phải đọc lên như do một kỹ sư Việt viết, không giống bản dịch máy từ tiếng Anh.
 
@@ -31,7 +31,8 @@ Linter chỉ bắt được một phần nhỏ các lỗi trong tài liệu này
 5. Điều này mình đã kiểm tra trong code hoặc bằng số đo chưa, hay đang đoán? Hành vi này đã release, đang phát triển hay mới dự kiến, và câu văn có nói rõ điều đó không?
 6. Câu này có trả lời điều người đọc hỏi không? Nếu bỏ đi thì người đọc có mất gì không? Đoạn này có đang giải thích điều người đọc đã biết, hoặc điều trang khác đã giải thích không?
 7. Câu này mô tả trạng thái hiện tại, hay đang kể lịch sử, tiến độ, ngày tháng?
-8. Chữ trong sơ đồ và bảng đã được rà theo đúng các câu hỏi trên chưa?
+8. Nếu đây là bản sửa, nó có dài hơn bản trước không? Nếu dài hơn thì mỗi chi tiết thêm vào có trả lời điều người đọc hỏi không? Không trả lời thì bỏ.
+9. Chữ trong sơ đồ và bảng đã được rà theo đúng các câu hỏi trên chưa?
 
 ## 1. Thuật ngữ: tiếng Anh khi nói về kỹ thuật
 
@@ -160,7 +161,7 @@ Các lỗi dưới đây đều do người đọc thật chỉ ra, phần lớn
 | Tiêu đề không nói phạm vi | "Các bước kiểm tra" | "Các bước kiểm tra khi đăng nhập" |
 | Tả một thành phần bằng cách nó chạy, không nói việc nó làm | "Health check: mỗi 30 giây, rất nhẹ. Lỗi 3 lần liền thì restart container." | Câu đầu nói nó làm gì, bằng lời thường: "Health check: phát hiện service bị treo." Tần suất, ngưỡng và cơ chế để sau, và chỉ viết khi người đọc cần. |
 | Các mục ngang hàng tả lệch kiểu | Một mục tả bằng cơ chế ("mỗi 30 giây, lỗi 3 lần thì restart"), mục bên cạnh tả bằng thời gian chạy ("chạy khoảng 2 phút mỗi đêm") | Các mục ngang hàng dùng chung một khuôn câu: "Health check: phát hiện service bị treo." và "Backup đêm: sao lưu database." Người đọc so được ngay chỗ khác nhau. |
-| Giải thích kiến thức nền mà người đọc đã có | Trang về cách triển khai một chuẩn mở bằng đoạn "chuẩn này là gì, ra đời để làm gì", trong khi người đọc là team đang làm theo chuẩn đó và trang cấp trên đã giải thích | Bỏ đoạn đó và vào thẳng phần riêng của trang. AI rất hay mắc lỗi này: cứ nhắc tới một chuẩn, một công nghệ hay một khái niệm là giải thích nó. Chỉ giải thích khi người đọc của trang này chưa biết, và chưa có trang nào khác giải thích. Nếu đã có thì dẫn link. |
+| Giải thích kiến thức nền mà người đọc đã có | Trang về cách triển khai một chuẩn mở bằng đoạn "chuẩn này là gì, ra đời để làm gì", trong khi người đọc là team đang làm theo chuẩn đó và trang cấp trên đã giải thích | Bỏ đoạn đó và vào thẳng phần riêng của trang. AI rất hay mắc lỗi này: cứ nhắc tới một chuẩn, một công nghệ, một khái niệm hay một quy trình là giải thích nó. Chỉ giải thích khi người đọc của trang này chưa biết, và chưa có trang nào khác giải thích. Nếu đã có thì dẫn link. Các bước của một quy trình người đọc vẫn làm hằng ngày cũng là kiến thức nền. Viết cho người làm model thì câu "phải thu thập thêm ảnh bị lóa kiểu này, đánh dấu là 'có lóa', rồi train lại model" chỉ cần là "phải train lại model". |
 | Mục đích viết chung chung, không gắn với trang nào | "Người đọc tìm được câu trả lời cho 3 câu hỏi: …" rồi bên dưới là danh sách trang con tự sinh | Lập bảng: mỗi trang đi kèm các câu hỏi mà trang đó trả lời. Không ghi số lượng ("3 câu hỏi"), vì thêm một trang là con số sai. |
 | Câu tự nói về tài liệu | "Tài liệu này gồm 5 phần.", "Nội dung gồm: …", "(xem mục 4)" | Bỏ câu kể lại cấu trúc. Khi cần dẫn sang chỗ khác thì gọi tên mục, không gọi số. Trang tổng của một bộ tài liệu thì vẫn cần phần tổng quan và mục đích: chủ đề là gì, viết cho ai, người đọc tìm được câu trả lời cho những câu hỏi nào. |
 
@@ -260,7 +261,8 @@ Thêm đoạn sau vào `CLAUDE.md` của project. Muốn áp dụng cho mọi pr
 ```markdown
 ## Viết tài liệu và báo cáo tiếng Việt
 
-Khi viết tài liệu, README, mô tả PR, changelog hoặc báo cáo bằng tiếng Việt,
+Khi viết tài liệu, README, mô tả PR, changelog, báo cáo, tin nhắn chat hoặc comment trên ticket
+bằng tiếng Việt,
 theo `~/.claude/skills/asd-ste100/languages/vi/style-docs.md`:
 - Thuật ngữ: khi nói về kỹ thuật thì dùng tiếng Anh: commit, PR, API, request, token,
   server, database, file, framework, library, build, deploy, test, debug, class,
@@ -286,7 +288,8 @@ theo `~/.claude/skills/asd-ste100/languages/vi/style-docs.md`:
   Không lấy tên class hay function làm tên trong tài liệu. Cần dẫn về code thì ghi tên code
   trong ngoặc, và chỉ ở tài liệu nội bộ.
 - Chỉ trả lời câu được hỏi. Không viết câu bào chữa cho điều không ai nêu.
-- Không giải thích kiến thức nền mà người đọc đã có (chuẩn, công nghệ, khái niệm quen thuộc),
+- Không giải thích kiến thức nền mà người đọc đã có (chuẩn, công nghệ, khái niệm quen thuộc,
+  các bước của quy trình họ vẫn làm),
   và không nhắc lại điều trang cấp trên đã giải thích. Vào thẳng phần riêng của tài liệu.
 - Không đoán mục đích từ tên field hay tên function rồi viết như sự thật. Chưa kiểm tra thì ghi
   "chưa kiểm tra".
@@ -304,7 +307,7 @@ theo `~/.claude/skills/asd-ste100/languages/vi/style-docs.md`:
   chưa ai hỏi. Viết giọng nhắn đồng nghiệp, không viết giọng báo cáo.
 - Sau khi viết mới hoặc sửa một tài liệu, tự kiểm tra trước khi báo xong: chạy
   `python3 ~/.claude/skills/asd-ste100/scripts/ste-lint.py --lang vi --profile docs <file>`,
-  rồi đọc lại từng câu theo 8 câu hỏi ở mục "Kiểm tra trước khi báo xong". Linter qua không có
+  rồi đọc lại từng câu theo 9 câu hỏi ở mục "Kiểm tra trước khi báo xong". Linter qua không có
   nghĩa là tài liệu đạt: phần lớn lỗi chỉ thấy được khi đọc lại. Rà cả chữ trong sơ đồ và bảng.
   Sửa một câu cũng phải kiểm tra, và kiểm tra cả những chỗ khác trong file có cùng lỗi.
 - Không áp dụng cho chuỗi giao diện app: app có quy ước riêng.
