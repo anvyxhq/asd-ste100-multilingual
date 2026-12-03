@@ -191,6 +191,7 @@ Các lỗi sau không nằm ở câu chữ mà ở điều được viết ra. C
 | Viết khi chưa xác định phạm vi | Trang chỉ viết cho iOS, trong khi cả bộ tài liệu dùng chung cho iOS và Android | Trước khi viết, xác định tài liệu dành cho nền tảng nào và cho ai. Phần chung đặt lên đầu, phần riêng của từng nền tảng tách thành mục riêng. |
 | Lấy trạng thái từ ghi chú cũ | Báo cáo ghi "phía app đã nối xong với API thanh toán" vì một ghi chú cũ ghi như vậy, trong khi API đó chưa làm xong. Người đọc hỏi lại: "API đã xong đâu mà nối?" | Trạng thái của một việc còn phụ thuộc team khác thì lấy từ người phụ trách hoặc từ lần kiểm tra mới nhất. Ghi chú và review cũ chỉ là manh mối. Chưa xác nhận được thì ghi "chưa xác nhận". |
 | Đưa chi tiết triển khai vào báo cáo cho người quyết định | Báo cáo tiến độ gửi PM có đoạn giải thích field nào backend nên bỏ qua, và một giới hạn chi tiết của thư viện bên thứ ba. Người đọc bảo bỏ, vì báo cáo này chưa cần bàn tới. | Báo cáo cho người quyết định chỉ giữ điều họ cần để quyết định. Ngoại lệ khi triển khai và giới hạn chi tiết của một công nghệ thì để cho tài liệu thiết kế, hoặc bàn riêng với team làm. |
+| Rút gọn làm rơi ý | Bản cũ ghi ba việc cần làm trước khi deploy: chạy migration, xoá cache, báo cho QA. Bản rút gọn chỉ còn "Chạy migration trước khi deploy." | Rút gọn câu chữ, không rút bớt ý. Sau khi rút gọn, soát lại từng ý của bản cũ: ý nào mất thì phải là ý cố ý bỏ. |
 
 ### Gọi tên bằng danh từ, đừng gắn nhãn A, B, C
 
