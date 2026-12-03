@@ -69,7 +69,7 @@ Sau khi thêm ngôn ngữ, bạn cập nhật các chỗ sau:
 
 - Bảng **Languages** trong `SKILL.md`.
 - Bảng ngôn ngữ ở đầu file này.
-- Bảng **Ngôn ngữ hỗ trợ** trong `README.md`.
+- Bảng **Ngôn ngữ hỗ trợ** trong `README.vi.md`.
 - Thêm trigger của ngôn ngữ mới vào `description` trong `SKILL.md`.
 
 ## Nguồn
