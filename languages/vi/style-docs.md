@@ -163,6 +163,10 @@ Các lỗi dưới đây đều do người đọc thật chỉ ra, phần lớn
 | Các mục ngang hàng tả lệch kiểu | Một mục tả bằng cơ chế ("mỗi 30 giây, lỗi 3 lần thì restart"), mục bên cạnh tả bằng thời gian chạy ("chạy khoảng 2 phút mỗi đêm") | Các mục ngang hàng dùng chung một khuôn câu: "Health check: phát hiện service bị treo." và "Backup đêm: sao lưu database." Người đọc so được ngay chỗ khác nhau. |
 | Giải thích kiến thức nền mà người đọc đã có | Trang về cách triển khai một chuẩn mở bằng đoạn "chuẩn này là gì, ra đời để làm gì", trong khi người đọc là team đang làm theo chuẩn đó và trang cấp trên đã giải thích | Bỏ đoạn đó và vào thẳng phần riêng của trang. AI rất hay mắc lỗi này: cứ nhắc tới một chuẩn, một công nghệ, một khái niệm hay một quy trình là giải thích nó. Chỉ giải thích khi người đọc của trang này chưa biết, và chưa có trang nào khác giải thích. Nếu đã có thì dẫn link. Các bước của một quy trình người đọc vẫn làm hằng ngày cũng là kiến thức nền. Viết cho người làm model thì câu "phải thu thập thêm ảnh bị lóa kiểu này, đánh dấu là 'có lóa', rồi train lại model" chỉ cần là "phải train lại model". |
 | Mục đích viết chung chung, không gắn với trang nào | "Người đọc tìm được câu trả lời cho 3 câu hỏi: …" rồi bên dưới là danh sách trang con tự sinh | Lập bảng: mỗi trang đi kèm các câu hỏi mà trang đó trả lời. Không ghi số lượng ("3 câu hỏi"), vì thêm một trang là con số sai. |
+| Đặt tên cho một nhóm rồi giải thích nhóm đó trong ngoặc | "Với nhóm request bất thường (client gọi lặp liên tục hoặc gửi payload quá lớn), cache chỉ đỡ được một phần." Người đọc hỏi lại: "là sao?" | Nói thẳng điều xảy ra bằng lời người đọc vẫn nói: "Nếu client gọi lặp liên tục thì cache không đỡ nổi, nên chốt chặn cuối vẫn là rate limit ở gateway." |
+| Gọi một bản build bằng cụm mô tả nội bộ | "bản build giao khách" | Gọi bằng tên kỹ thuật mà người ngoài team cũng hiểu, ví dụ "bản release đã đóng gói thành xcframework". |
+| Dịch thuật ngữ chuyên môn sang tiếng Việt | "dùng công cụ dịch ngược để đọc file đã build" | Dùng tên chuyên môn mà ngành vẫn nói: "dùng công cụ reverse để đọc file đã build". |
+| Viết lại tin nhắn của người gửi thành văn viết | Người gửi nháp "chỗ này em chặn luôn ở FE rồi ạ", bản viết lại thành "Phía giao diện đã thực hiện việc ngăn chặn thao tác này." | Tin nhắn là văn nói: giữ cách nói của người gửi ("chặn luôn ở FE") và chỉ sửa chỗ sai hoặc khó hiểu. |
 | Câu tự nói về tài liệu | "Tài liệu này gồm 5 phần.", "Nội dung gồm: …", "(xem mục 4)" | Bỏ câu kể lại cấu trúc. Khi cần dẫn sang chỗ khác thì gọi tên mục, không gọi số. Trang tổng của một bộ tài liệu thì vẫn cần phần tổng quan và mục đích: chủ đề là gì, viết cho ai, người đọc tìm được câu trả lời cho những câu hỏi nào. |
 
 Câu giải thích cơ chế không sai, nhưng nó bắt người đọc tự ghép nhiều mảnh mới hiểu chuyện gì xảy ra. Hãy tự hỏi: người đọc cần biết điều gì để quyết định? Viết điều đó trước. Từ viết tắt tự đặt cũng làm câu khó hơn, nên viết đủ cả từ.
@@ -172,6 +176,8 @@ Ba lỗi "từ nội bộ chưa giải thích", "tên lấy từ code" và "từ
 Cách tự kiểm tra: đọc to từng câu rồi tự hỏi "mình có nói câu này với đồng nghiệp không?". Nếu không thì viết lại ý đó đúng như khi nói.
 
 Việc tự kiểm tra áp dụng cả khi sửa, không chỉ khi viết mới. Mỗi lần sửa xong một chỗ, hãy chạy lại linter, đọc lại phần vừa sửa theo bảng trên, rồi tìm xem trong file còn chỗ nào mắc cùng lỗi đó không. Người đọc chỉ ra một lỗi thì thường trong file còn vài chỗ giống vậy.
+
+Khi người đọc gửi lại bản họ đã tự sửa thì lấy bản đó làm gốc. Chỉ báo những lỗi thật: sai chính tả, câu vỡ, ngoặc mở mà không đóng, sai sự thật. Chỗ nào người đọc đã xem gợi ý mà vẫn giữ cách viết của mình thì coi là chủ ý, không gợi ý lại.
 
 ### Lỗi về nội dung
 
@@ -183,6 +189,8 @@ Các lỗi sau không nằm ở câu chữ mà ở điều được viết ra. C
 | Đoán mục đích từ một cái tên rồi viết như sự thật | Thấy field `retry_policy` trong response rồi viết: "Server dùng field này để quyết định số lần client thử lại." Chưa ai kiểm tra điều đó. | Chỉ viết điều đã kiểm tra. Nếu chưa rõ mục đích thì ghi đúng như vậy: "Chưa kiểm tra field này dùng để làm gì." Một câu đoán sai ở đầu trang làm sai cả trang. |
 | Viết điều đang làm hoặc dự kiến làm như điều đã có | "Khi phát hiện lỗi, service tự chuyển sang server dự phòng." Tính năng này đang phát triển, chưa release. | Tiếng Việt không chia thì, nên câu không có "đã", "đang", "sẽ" được đọc là điều đang có thật. Trước khi viết một hành vi của hệ thống, hỏi rõ nó đã release, đang phát triển hay mới dự kiến, rồi ghi đúng như vậy: "Theo thiết kế, service sẽ tự chuyển sang server dự phòng. Tính năng này đang phát triển." |
 | Viết khi chưa xác định phạm vi | Trang chỉ viết cho iOS, trong khi cả bộ tài liệu dùng chung cho iOS và Android | Trước khi viết, xác định tài liệu dành cho nền tảng nào và cho ai. Phần chung đặt lên đầu, phần riêng của từng nền tảng tách thành mục riêng. |
+| Lấy trạng thái từ ghi chú cũ | Báo cáo ghi "phía app đã nối xong với API thanh toán" vì một ghi chú cũ ghi như vậy, trong khi API đó chưa làm xong. Người đọc hỏi lại: "API đã xong đâu mà nối?" | Trạng thái của một việc còn phụ thuộc team khác thì lấy từ người phụ trách hoặc từ lần kiểm tra mới nhất. Ghi chú và review cũ chỉ là manh mối. Chưa xác nhận được thì ghi "chưa xác nhận". |
+| Đưa chi tiết triển khai vào báo cáo cho người quyết định | Báo cáo tiến độ gửi PM có đoạn giải thích field nào backend nên bỏ qua, và một giới hạn chi tiết của thư viện bên thứ ba. Người đọc bảo bỏ, vì báo cáo này chưa cần bàn tới. | Báo cáo cho người quyết định chỉ giữ điều họ cần để quyết định. Ngoại lệ khi triển khai và giới hạn chi tiết của một công nghệ thì để cho tài liệu thiết kế, hoặc bàn riêng với team làm. |
 
 ### Gọi tên bằng danh từ, đừng gắn nhãn A, B, C
 

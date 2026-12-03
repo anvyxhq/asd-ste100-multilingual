@@ -184,6 +184,8 @@ Tên trạng thái và chỉ số giữ tiếng Anh như cách dev vẫn dùng: 
 
 Khi báo một tỷ lệ, luôn kèm số gốc. "Nhanh hơn 40%" chưa đủ, hãy viết "thời gian build giảm từ 10 phút xuống 6 phút (40%)".
 
+Riêng khi kết quả là tất cả hoặc không lượt nào thì viết bằng lời: "chặn được trên mọi lượt test" thay cho "10/10 lượt", "không đạt lượt nào" thay cho "0/10 lượt". Kết quả một phần thì vẫn ghi số kèm số gốc: "đạt 9/10 lượt test".
+
 ```markdown
 ## Kết quả đo parser v2
 
