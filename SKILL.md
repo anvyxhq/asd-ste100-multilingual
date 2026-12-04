@@ -2,7 +2,7 @@
 name: asd-ste100
 description: "Use when technical text in English, Vietnamese, or another language must be parsed without a human to resolve ambiguity — tool descriptions, error messages, inter-agent instructions, system prompts, status reports — and misreading has a real cost. Triggers: disambiguate, STE100 rewrite, apply Simplified Technical English, plain-language rewrite, controlled-language rewrite, rewrite so an agent cannot misread this. Vietnamese triggers: viết lại cho rõ nghĩa, đơn giản hóa văn bản kỹ thuật, áp dụng STE, viết tài liệu, báo cáo hoặc tin nhắn tiếng Việt. Not for creative or marketing copy."
 metadata:
-  version: 0.5.0-multilingual.6
+  version: 0.5.0-multilingual.7
 ---
 
 # Simplified Technical English (ASD-STE100)
