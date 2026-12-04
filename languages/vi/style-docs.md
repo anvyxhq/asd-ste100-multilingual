@@ -157,7 +157,7 @@ Các lỗi dưới đây đều do người đọc thật chỉ ra, phần lớn
 | Giải thích cơ chế thay vì nói kết quả | "Cache ghi sau khi response đã gửi. Request thứ hai tới trước thì đọc giá trị cũ." | "Sau khi lưu, người dùng có thể thấy dữ liệu cũ trong vài giây." Nói chuyện gì xảy ra trước. Cơ chế để sau, và chỉ viết khi người đọc cần. |
 | Vào thẳng chi tiết khi chưa nói tài liệu bàn về cái gì | Trang mở bằng mục "Khi cache hết hạn thì service làm gì", trong khi người đọc chưa biết cache nào | Câu đầu nêu đối tượng và mục đích: "Service lưu kết quả tìm kiếm vào cache trong 5 phút để giảm tải cho database." |
 | Dùng từ nội bộ chưa giải thích | "full sync", "cờ dirty", "có gap", "cờ dirty bật thì sync lại" | Từ nào người đọc chưa gặp thì là từ khó, dù là tiếng Anh hay tiếng Việt. Giải thích một lần ở chỗ dùng đầu tiên, hoặc thay bằng kết quả: "dữ liệu đã đổi thì sync lại". |
-| Gọi thành phần bằng tên lấy từ code | Tài liệu gọi bộ phận giới hạn số request là "Gatekeeper", vì class trong code tên là `Gatekeeper` | Gọi bằng tên mà ngành vẫn dùng: "Rate limiting". Nếu cần dẫn về code thì ghi tên code trong ngoặc, "Rate limiting (class `Gatekeeper`)", và chỉ ghi như vậy trong tài liệu nội bộ. |
+| Gọi thành phần bằng tên lấy từ code | Tài liệu gọi bộ phận giới hạn số request là "Gatekeeper", vì class trong code tên là `Gatekeeper` | Gọi bằng tên mà ngành vẫn dùng: "Rate limiting". Nếu cần dẫn về code thì ghi tên code trong ngoặc, "Rate limiting (class `Gatekeeper`)", và chỉ ghi như vậy trong tài liệu viết cho dev đọc code. Người đọc báo cáo và tin nhắn không mở code, nên ở đó không ghi tên code hay giá trị cấu hình, kể cả trong ngoặc: viết "bản bật chặn", không viết "bản bật chặn (`cacheMode = .strict`)". |
 | Lẫn lịch sử vào tài liệu mô tả | Khung cảnh báo "lỗi này đã xảy ra tuần trước", dòng "Trạng thái ngày 05/03", một mục chữ nhắc lại điều sơ đồ đã thể hiện | Tài liệu mô tả chỉ ghi trạng thái hiện tại. Sự cố và tiến độ thuộc về báo cáo. Riêng việc một tính năng đã released hay còn đang phát triển thì phải ghi, vì đó là trạng thái hiện tại. Điều sơ đồ đã thể hiện thì không viết lại bằng chữ. |
 | Tiêu đề không nói phạm vi | "Các bước kiểm tra" | "Các bước kiểm tra khi đăng nhập" |
 | Tả một thành phần bằng cách nó chạy, không nói việc nó làm | "Health check: mỗi 30 giây, rất nhẹ. Lỗi 3 lần liền thì restart container." | Câu đầu nói nó làm gì, bằng lời thường: "Health check: phát hiện service bị treo." Tần suất, ngưỡng và cơ chế để sau, và chỉ viết khi người đọc cần. |
@@ -321,7 +321,8 @@ theo `~/.claude/skills/asd-ste100/languages/vi/style-docs.md`:
   giải thích mỗi thuật ngữ và từ nội bộ ở lần dùng đầu tiên.
 - Gọi mỗi thành phần bằng tên mà người đọc và ngành vẫn dùng, đối chiếu với chuẩn của lĩnh vực.
   Không lấy tên class hay function làm tên trong tài liệu. Cần dẫn về code thì ghi tên code
-  trong ngoặc, và chỉ ở tài liệu nội bộ.
+  trong ngoặc, và chỉ ở tài liệu viết cho dev đọc code. Báo cáo và tin nhắn thì không ghi tên code
+  hay giá trị cấu hình, kể cả trong ngoặc.
 - Chỉ trả lời câu được hỏi. Không viết câu bào chữa cho điều không ai nêu.
 - Không giải thích kiến thức nền mà người đọc đã có (chuẩn, công nghệ, khái niệm quen thuộc,
   các bước của quy trình họ vẫn làm),
