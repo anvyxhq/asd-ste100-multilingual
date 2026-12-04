@@ -79,7 +79,7 @@ This clones the repo into `~/.claude/skills/`, making the skill available in eve
 /plugin install asd-ste100-multilingual --marketplace anvyxhq/asd-ste100-multilingual
 ```
 
-This command installs the skill as a plugin for every Claude Code project on the machine. It needs Claude Code 2.1.275 or later.
+This command installs the skill as a plugin for every Claude Code project on the machine.
 
 ## Usage
 
