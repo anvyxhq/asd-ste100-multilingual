@@ -196,6 +196,8 @@ Các cách nói sau là đặc điểm của văn nói, không phải lỗi. Khi
 | Lặp lại một từ trong câu | "gateway chặn được mọi lượt test, test với traffic thật thì không chặn nhầm" |
 | Câu mở bằng "Nhưng", hoặc có thêm một vế điều kiện ở cuối câu | "Nhưng nếu client đổi IP liên tục thì vẫn qua được nếu chỉ chặn ở gateway." |
 
+Giữ lời của người gửi không có nghĩa là giữ cả lỗi tiếng Anh trong lời đó. Từ tiếng Anh sai ngữ pháp hoặc sai chính tả thì tự sửa, không cần hỏi lại. Việc đã làm xong thì dùng dạng quá khứ: người gửi nháp "lỗi này em fix bằng logic rồi", bản gửi đi là "lỗi này em fixed bằng logic rồi". Tương tự, "merge requets" sửa thành "merge request". Chỉ sửa ngữ pháp và chính tả của từ tiếng Anh, còn cách nói của người gửi thì giữ nguyên.
+
 Viết văn nói không có nghĩa là bỏ các quy tắc khác. Kết luận vẫn lên đầu, con số và ngày vẫn phải có. Từ nào cũng phải là từ người đọc hiểu, nên cụm chỉ team mình dùng như "bản build giao khách" thì phải đổi sang tên mà người ngoài team cũng hiểu. Lỗi chính tả, câu vỡ, ngoặc mở mà không đóng và chỗ sai sự thật thì vẫn phải sửa.
 
 ### Lỗi về nội dung
@@ -335,7 +337,8 @@ theo `~/.claude/skills/asd-ste100/languages/vi/style-docs.md`:
 - Báo cáo và tin nhắn gửi trong team (chat, comment trên ticket, báo cáo cho PM hoặc lead):
   viết văn nói, như khi nói trực tiếp với người đọc. Người gửi đã giải thích bằng lời của họ
   thì dùng đúng lời đó, chỉ sửa chỗ sai hoặc khó hiểu. Khi soát, không coi các cách nói như
-  "có chặn", "chặn luôn", "test thử" hay một từ lặp lại là lỗi.
+  "có chặn", "chặn luôn", "test thử" hay một từ lặp lại là lỗi. Từ tiếng Anh trong lời người gửi
+  mà sai ngữ pháp hoặc chính tả thì tự sửa ("đã fix" thành "đã fixed"), không đổi cách nói.
 - Tin nhắn xin quyết định (chat, comment trên ticket): chỉ nói cách làm đề xuất giải quyết được gì,
   nó khác hệ thống hiện tại ở đâu, và với mỗi câu trả lời thì sẽ làm gì. Không đưa bằng chứng khi
   chưa ai hỏi. Viết giọng nhắn đồng nghiệp, không viết giọng văn bản.
