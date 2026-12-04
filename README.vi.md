@@ -89,6 +89,12 @@ Khi cần cập nhật, bạn chạy `git pull` trong thư mục đó.
 /plugin install asd-ste100-multilingual --marketplace anvyxhq/asd-ste100-multilingual
 ```
 
+**Cài trong app Claude** (dùng trong chat, không cần terminal):
+
+Trong Claude trên web hoặc app desktop, bạn vào **Customize > Plugins**, bấm **Add**, chọn thêm marketplace rồi nhập `anvyxhq/asd-ste100-multilingual`. Sau đó mở plugin trong danh sách và cài.
+
+Claude lưu plugin vào tài khoản của bạn, nên bạn không phải cài lại trên từng thiết bị. Skill cần code execution: bạn bật mục này trong **Settings > Capabilities**.
+
 ## Sử dụng
 
 Trong Claude Code, bạn dán đoạn văn bản cần sửa rồi nêu yêu cầu, bằng tiếng Việt hay tiếng Anh đều được:

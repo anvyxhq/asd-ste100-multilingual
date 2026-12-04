@@ -81,6 +81,12 @@ This clones the repo into `~/.claude/skills/`, making the skill available in eve
 
 This command installs the skill as a plugin for every Claude Code project on the machine.
 
+### Claude Apps
+
+Use this way when you want the skill in a chat, not in a terminal. In Claude on the web or in the desktop app, open **Customize > Plugins**. Select **Add**, add a marketplace, and enter `anvyxhq/asd-ste100-multilingual`. Then open the plugin in the list and install it.
+
+Claude saves the plugin to your account, so you do not install it again on each device. The skill needs code execution. Turn it on in **Settings > Capabilities**.
+
 ## Usage
 
 Trigger with a request to simplify or clarify English text:
