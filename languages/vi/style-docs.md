@@ -250,6 +250,7 @@ Quy tắc chung:
 - **Ngày tháng**: tài liệu cho người đọc viết ngày trước, tháng sau: `11/11/2026`. Dữ liệu, log và văn bản cho agent dùng ISO 8601 `2026-11-11`.
 - **Số**: phân cách hàng nghìn bằng dấu chấm (`1.000.000`), thập phân bằng dấu phẩy (`2,5`) trong văn bản cho người đọc. Với đại lượng đo lường, TCVN 7870-1:2010 khuyên tách nhóm số bằng khoảng trắng nhỏ thay cho dấu chấm. Trong bảng số liệu kỹ thuật, ghi rõ quy ước nếu trộn với dữ liệu từ hệ thống.
 - **Đơn vị**: có dấu cách giữa số và đơn vị: `30 giây`, `512 MB`. Không có dấu cách trước `%`: `25%`. Mẫu có 64 lần viết liền và không lần nào viết cách.
+- **Bảng trong comment code**: cột phải thẳng hàng trong font mà editor dùng để hiển thị comment. Theme mặc định của Xcode hiển thị doc comment `///` bằng font không đều chữ (Helvetica Neue), nên bảng trong `///` không thể thẳng hàng dù chèn bao nhiêu dấu cách. Đặt bảng trong comment thường `//`, hiển thị bằng font đều chữ (SF Mono), và giữ dòng tóm tắt `///` phía trên khai báo. Muốn chắc thì dựng từng dòng bằng đúng font đó rồi so vị trí các dấu `|`.
 
 ## 4. Báo cáo
 
