@@ -184,6 +184,8 @@ Khi người đọc gửi lại bản họ đã tự sửa thì lấy bản đó
 
 Tin nhắn và báo cáo gửi trong team viết bằng văn nói, nghĩa là viết như khi nói trực tiếp với người đọc. Quy tắc này dùng cho tin nhắn chat, comment trên ticket và báo cáo gửi PM hoặc lead, kể cả khi đăng lại báo cáo đó lên wiki nội bộ.
 
+Tài liệu thì không viết văn nói. Báo cáo kể cho một người hoặc một nhóm cụ thể biết việc đã làm và kết quả tính đến một ngày, nên viết như đang nói với họ. Tài liệu như README, tài liệu thiết kế hoặc hướng dẫn thì mô tả hệ thống hoặc cách làm cho bất kỳ ai cần tra cứu, kể cả người vào team sau này. Người đọc tài liệu thường không biết người viết là ai, nên tài liệu không xưng "em" và không dùng "ạ". Tài liệu viết theo các mục còn lại của bộ quy tắc này.
+
 Khi người gửi đã giải thích một ý bằng lời của mình thì dùng đúng lời đó. Ví dụ người gửi nói "nếu client gọi lặp liên tục thì cache không đỡ nổi, nên chốt chặn cuối vẫn là rate limit ở gateway". Hãy đưa nguyên câu đó vào báo cáo, đừng đổi thành "Đối với các kịch bản truy cập bất thường, cơ chế bộ nhớ đệm chỉ giảm thiểu được một phần."
 
 Các cách nói sau là đặc điểm của văn nói, không phải lỗi. Khi soát bản do người gửi viết, đừng gợi ý sửa những chỗ này:
@@ -339,6 +341,7 @@ theo `~/.claude/skills/asd-ste100/languages/vi/style-docs.md`:
   thì dùng đúng lời đó, chỉ sửa chỗ sai hoặc khó hiểu. Khi soát, không coi các cách nói như
   "có chặn", "chặn luôn", "test thử" hay một từ lặp lại là lỗi. Từ tiếng Anh trong lời người gửi
   mà sai ngữ pháp hoặc chính tả thì tự sửa ("đã fix" thành "đã fixed"), không đổi cách nói.
+  Tài liệu (README, tài liệu thiết kế, hướng dẫn) thì không viết văn nói.
 - Tin nhắn xin quyết định (chat, comment trên ticket): chỉ nói cách làm đề xuất giải quyết được gì,
   nó khác hệ thống hiện tại ở đâu, và với mỗi câu trả lời thì sẽ làm gì. Không đưa bằng chứng khi
   chưa ai hỏi. Viết giọng nhắn đồng nghiệp, không viết giọng văn bản.
@@ -349,6 +352,8 @@ theo `~/.claude/skills/asd-ste100/languages/vi/style-docs.md`:
   Sửa một câu cũng phải kiểm tra, và kiểm tra cả những chỗ khác trong file có cùng lỗi.
 - Không áp dụng cho chuỗi giao diện app: app có quy ước riêng.
 ```
+
+Hai đường dẫn `~/.claude/skills/asd-ste100/...` trong đoạn trên đúng khi bạn cài skill bằng `git clone` như README hướng dẫn. Nếu bạn cài bằng cách khác thì sửa hai đường dẫn đó cho đúng thư mục chứa skill trên máy.
 
 Kiểm tra bằng linter:
 
