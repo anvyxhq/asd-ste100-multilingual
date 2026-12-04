@@ -1,7 +1,7 @@
 {
   "name": "asd-ste100-multilingual",
   "description": "Rewrite ambiguous technical text into ASD-STE100-style controlled language, in English, Vietnamese, and more",
-  "version": "0.5.0-multilingual.16",
+  "version": "0.5.0-multilingual.17",
   "author": { "name": "Anvyx" },
   "repository": "https://github.com/anvyxhq/asd-ste100-multilingual",
   "license": "MIT",

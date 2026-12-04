@@ -24,7 +24,7 @@ Có bốn điều mức tự nhiên vẫn giữ nghiêm như mức Strict: khôn
 
 Linter chỉ bắt được một phần nhỏ các lỗi trong tài liệu này. Một trang qua được linter vẫn có thể mắc cả chục lỗi mà chỉ người đọc mới thấy. Vì vậy sau khi viết hoặc sửa, hãy đọc lại từng câu và trả lời các câu hỏi sau. Mỗi câu hỏi ứng với một nguyên tắc, không chỉ với các ví dụ trong bảng.
 
-1. Câu đầu của trang có nói trang bàn về cái gì và kết luận là gì không?
+1. Câu đầu của trang có nói trang bàn về cái gì và kết luận là gì không? Câu đó có lặp lại điều tiêu đề đã nói không?
 2. Người đọc chưa từng xem code có hiểu mọi từ trong câu này không? Từ nào chưa giải thích, từ nào là tên trong code, từ nào do mình tự đặt hoặc tự viết tắt?
 3. Mỗi thứ được nhắc tới có được gọi bằng đúng tên của nó không? Các cụm như "hai hướng kia", "cách đang dùng", "như bây giờ", "cái trên" bắt người đọc tự tìm xem đang nói tới thứ nào.
 4. Câu này nói kết quả, hay đang giải thích cách chạy?
@@ -156,6 +156,7 @@ Các lỗi dưới đây đều do người đọc thật chỉ ra, phần lớn
 | Ô bảng và gạch đầu dòng chỉ là chuỗi cụm từ | "Python 3, chỉ dùng standard library, không gọi mạng." | "Một script Python 3 chỉ dùng standard library và không kết nối mạng." |
 | Giải thích cơ chế thay vì nói kết quả | "Cache ghi sau khi response đã gửi. Request thứ hai tới trước thì đọc giá trị cũ." | "Sau khi lưu, người dùng có thể thấy dữ liệu cũ trong vài giây." Nói chuyện gì xảy ra trước. Cơ chế để sau, và chỉ viết khi người đọc cần. |
 | Vào thẳng chi tiết khi chưa nói tài liệu bàn về cái gì | Trang mở bằng mục "Khi cache hết hạn thì service làm gì", trong khi người đọc chưa biết cache nào | Câu đầu nêu đối tượng và mục đích: "Service lưu kết quả tìm kiếm vào cache trong 5 phút để giảm tải cho database." |
+| Câu mục đích lặp lại tiêu đề | Trang tên "Kiểm thử cache khi mất mạng" mở bằng "Team kiểm thử cache khi mất mạng để trả lời câu hỏi: khi mất mạng thì app có hiện dữ liệu cũ thay vì báo lỗi không?" Người đọc bảo: "dài dòng, tiêu đề đã biết rồi". | Chỉ nói điều tiêu đề chưa nói: "Xem app có hiện dữ liệu cũ thay vì báo lỗi không." |
 | Dùng từ nội bộ chưa giải thích | "full sync", "cờ dirty", "có gap", "cờ dirty bật thì sync lại" | Từ nào người đọc chưa gặp thì là từ khó, dù là tiếng Anh hay tiếng Việt. Giải thích một lần ở chỗ dùng đầu tiên, hoặc thay bằng kết quả: "dữ liệu đã đổi thì sync lại". |
 | Gọi thành phần bằng tên lấy từ code | Tài liệu gọi bộ phận giới hạn số request là "Gatekeeper", vì class trong code tên là `Gatekeeper` | Gọi bằng tên mà ngành vẫn dùng: "Rate limiting". Nếu cần dẫn về code thì ghi tên code trong ngoặc, "Rate limiting (class `Gatekeeper`)", và chỉ ghi như vậy trong tài liệu viết cho dev đọc code. Người đọc báo cáo và tin nhắn không mở code, nên ở đó không ghi tên code hay giá trị cấu hình, kể cả trong ngoặc: viết "bản bật chặn", không viết "bản bật chặn (`cacheMode = .strict`)". |
 | Lẫn lịch sử vào tài liệu mô tả | Khung cảnh báo "lỗi này đã xảy ra tuần trước", dòng "Trạng thái ngày 05/03", một mục chữ nhắc lại điều sơ đồ đã thể hiện | Tài liệu mô tả chỉ ghi trạng thái hiện tại. Sự cố và tiến độ thuộc về báo cáo. Riêng việc một tính năng đã released hay còn đang phát triển thì phải ghi, vì đó là trạng thái hiện tại. Điều sơ đồ đã thể hiện thì không viết lại bằng chữ. |
@@ -314,7 +315,8 @@ theo `~/.claude/skills/asd-ste100/languages/vi/style-docs.md`:
   Không dùng từ viết tắt tự đặt.
 - Không viết câu kể lại cấu trúc tài liệu ("Tài liệu này gồm...", "Nội dung gồm:", "xem mục 4").
   Trang tổng của một bộ tài liệu thì vẫn cần phần tổng quan và mục đích.
-- Câu đầu của tài liệu nói nó bàn về cái gì và để làm gì. Tiêu đề nói rõ phạm vi.
+- Câu đầu của tài liệu nói nó bàn về cái gì và để làm gì, nhưng không lặp lại điều tiêu đề đã nói.
+  Tiêu đề nói rõ phạm vi.
   Tả mỗi thành phần bằng việc nó làm trước, cách nó chạy để sau. Các mục ngang hàng dùng chung một khuôn câu.
   Tài liệu mô tả chỉ ghi trạng thái hiện tại: sự cố và tiến độ đưa vào báo cáo.
 - Viết cho người không chuyên (PM, QA, bên kiểm định): tả kết quả bằng lời thường,
