@@ -24,7 +24,7 @@ Sau khi viết xong, đọc lại từng câu và hỏi:
 | Thời gian có phải ngày giờ cụ thể không? | Thay "sắp tới", "sớm" bằng "trước 17h ngày 12/11" |
 | Câu có nói ai hoặc cái gì đã làm không? | Thêm chủ ngữ: "job deploy đã đổi config" |
 | Người đọc có biết khi nào việc này được coi là xong không? | Viết trạng thái kết thúc: "alert khi tỷ lệ lỗi trên 1%" |
-| Nếu là lời báo "đã xong", đã nói kiểm chứng bằng cách nào chưa? | Thêm "42/42 unit test pass", hoặc ghi "chưa kiểm chứng" |
+| Nếu là lời báo "đã xong", đã nói kiểm chứng bằng cách nào chưa? | Thêm "42/42 unit test passed", hoặc ghi "chưa kiểm chứng" |
 | Đây là điều đã thấy hay điều suy đoán? | Thêm "Đã quan sát:" hoặc "Suy đoán, chưa xác nhận:" |
 | Câu có nói phần nào chưa kiểm tra không? | Thêm "Chưa thử trên thiết bị thật" |
 | Người đọc có biết họ cần quyết định hay làm gì không? | Thêm một câu nêu việc cần họ làm, kèm hạn |
@@ -45,7 +45,7 @@ Sau khi viết xong, đọc lại từng câu và hỏi:
 | Còn một số lỗi. | Còn bug #125, mức Major: thanh toán trả lỗi 500. |
 | Do lỗi cấu hình. | Service chưa cấu hình graceful shutdown, nên request đang xử lý bị hủy khi deploy. |
 | Hiệu năng tăng gấp đôi. | Thông lượng tăng từ 350 lên 700 req/s, đo trên cùng máy 4 vCPU, 200 kết nối đồng thời, chạy 10 phút. |
-| Đã test xong, chạy ổn. | 42/42 unit test pass. Chưa chạy UI test. |
+| Đã tested xong, chạy ổn. | 42/42 unit test passed. Chưa chạy UI test. |
 | Sẽ chú ý hơn, kiểm tra kỹ hơn. | Thêm bước kiểm tra tự động: từ chối config có khóa lạ. |
 | Đang kiểm tra, có gì báo sau. | Đang kiểm tra. Sẽ cập nhật lúc 20h30. |
 
@@ -67,7 +67,7 @@ Khi so sánh các cách làm, người đọc dựa vào bảng ưu nhược đi
 
 **"Chưa" đi kèm từ giảm nhẹ.** "Chưa hoàn thành tốt một số nhiệm vụ", "chưa thực sự ổn định", "chưa được cải thiện đáng kể". Cách nói này làm mờ một kết quả không đạt. Hãy nói thẳng và kèm số: "không đạt mục tiêu 250 ms, p95 hiện là 400 ms".
 
-**Lời khẳng định không kèm cách kiểm chứng.** "Chạy ổn", "hoạt động tốt", "không có vấn đề gì", "đã test xong". Hãy viết đã kiểm tra bằng cách nào, hoặc ghi rõ là chưa kiểm tra.
+**Lời khẳng định không kèm cách kiểm chứng.** "Chạy ổn", "hoạt động tốt", "không có vấn đề gì", "đã tested xong". Hãy viết đã kiểm tra bằng cách nào, hoặc ghi rõ là chưa kiểm tra.
 
 ## Nói rõ mình chắc đến đâu
 
@@ -88,7 +88,7 @@ Các phần, theo thứ tự:
 
 1. **Tóm tắt:** một hoặc hai câu về tình trạng chung so với kế hoạch.
 2. **Cần quyết định hoặc cần hỗ trợ:** cần gì, từ ai, trước lúc nào. Phần này đặt gần đầu để không bị bỏ sót.
-3. **Đã xong:** viết kết quả, không viết hoạt động. "Fix xong crash khi login" thay cho "làm việc với bug login".
+3. **Đã xong:** viết kết quả, không viết hoạt động. "Fixed crash khi login" thay cho "làm việc với bug login".
 4. **Đang làm:** còn lại bao nhiêu việc, dự kiến xong khi nào. Nếu trễ thì nêu lý do.
 5. **Vấn đề:** mỗi vấn đề kèm hướng giải quyết và hạn xử lý.
 6. **Kế hoạch kỳ tới.**
@@ -104,8 +104,8 @@ Dùng "9/12 task" thay cho "75%" khi có thể: người đọc thấy ngay còn
 Nếu chậm hơn, ngày test tích hợp sẽ lùi tương ứng.
 
 ### Đã xong
-- Tích hợp đăng nhập bằng Apple (PR #128), đã merge và chạy trên staging.
-- Fix crash khi token hết hạn: 42/42 unit test pass.
+- Tích hợp đăng nhập bằng Apple (PR #128), đã merged và chạy trên staging.
+- Fixed crash khi token hết hạn: 42/42 unit test passed.
 
 ### Đang làm
 - API xuất hóa đơn: xong 5/8 endpoint. 3 endpoint còn lại dự kiến xong ngày 14/11.
@@ -152,7 +152,7 @@ Không mất dữ liệu thanh toán. Các service khác không bị ảnh hư�
 - 20h00: bắt đầu deploy.
 - 20h05: request đang xử lý bị hủy khi pod cũ tắt.
 - 20h12: phát hiện qua phản ánh của bộ phận chăm sóc khách hàng.
-- 20h20: kỹ sư on-call rollback.
+- 20h20: kỹ sư on-call rolled back.
 - 20h31: xác nhận đơn hàng mới được xử lý bình thường.
 
 ### Nguyên nhân gốc rễ
@@ -227,7 +227,7 @@ Ba lỗi hay gặp ở loại báo cáo này: báo "đã xong" khi chưa kiểm 
 Đã sửa crash khi login: app không còn crash khi token hết hạn.
 
 **Đã kiểm chứng:** Tái hiện được crash trước khi sửa, sau khi sửa thì không còn.
-42/42 unit test của phần auth pass.
+42/42 unit test của phần auth passed.
 
 **Chưa kiểm chứng:** Chưa thử trên thiết bị thật và chưa thử trên iOS 17.
 

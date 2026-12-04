@@ -28,7 +28,7 @@ Linter chỉ bắt được một phần nhỏ các lỗi trong tài liệu này
 2. Người đọc chưa từng xem code có hiểu mọi từ trong câu này không? Từ nào chưa giải thích, từ nào là tên trong code, từ nào do mình tự đặt hoặc tự viết tắt?
 3. Mỗi thứ được nhắc tới có được gọi bằng đúng tên của nó không? Các cụm như "hai hướng kia", "cách đang dùng", "như bây giờ", "cái trên" bắt người đọc tự tìm xem đang nói tới thứ nào.
 4. Câu này nói kết quả, hay đang giải thích cách chạy?
-5. Điều này mình đã kiểm tra trong code hoặc bằng số đo chưa, hay đang đoán? Hành vi này đã release, đang phát triển hay mới dự kiến, và câu văn có nói rõ điều đó không?
+5. Điều này mình đã kiểm tra trong code hoặc bằng số đo chưa, hay đang đoán? Hành vi này đã released, đang phát triển hay mới dự kiến, và câu văn có nói rõ điều đó không?
 6. Câu này có trả lời điều người đọc hỏi không? Nếu bỏ đi thì người đọc có mất gì không? Đoạn này có đang giải thích điều người đọc đã biết, hoặc điều trang khác đã giải thích không?
 7. Câu này mô tả trạng thái hiện tại, hay đang kể lịch sử, tiến độ, ngày tháng?
 8. Nếu đây là bản sửa, nó có dài hơn bản trước không? Nếu dài hơn thì mỗi chi tiết thêm vào có trả lời điều người đọc hỏi không? Không trả lời thì bỏ.
@@ -100,6 +100,7 @@ Nếu bạn viết chuỗi giao diện cho một sản phẩm đã bản địa 
 
 - Viết thường giữa câu như danh từ chung: "tạo một branch mới", "deploy lên server". Viết hoa tên riêng (GitHub, Swift), từ viết tắt (API, PR) và tên thành phần ("Cache Server").
 - Không thêm đuôi số nhiều: "các function", "hai pull request", "44 test". Hơn 90% trường hợp trong mẫu viết như vậy.
+- Động từ tiếng Anh đổi theo thì như trong tiếng Anh: việc đã xong dùng dạng quá khứ, ví dụ "đã merged", "đã released", "lỗi này em fixed rồi". Danh từ thì vẫn không thêm đuôi số nhiều. Đây là quy ước riêng của bộ quy tắc này.
 - Tên hàm, tên variable, lệnh, đường dẫn: đặt trong backtick, không dịch.
 - Lần đầu dùng một thuật ngữ ít quen, chú thích trong ngoặc: "bảo mật 2 lớp (two-factor authentication)". Thuật ngữ dev nào cũng biết thì không cần chú thích.
 - Tiêu đề viết bằng tiếng Anh thì giữ cách viết hoa của tiếng Anh.
@@ -157,7 +158,7 @@ Các lỗi dưới đây đều do người đọc thật chỉ ra, phần lớn
 | Vào thẳng chi tiết khi chưa nói tài liệu bàn về cái gì | Trang mở bằng mục "Khi cache hết hạn thì service làm gì", trong khi người đọc chưa biết cache nào | Câu đầu nêu đối tượng và mục đích: "Service lưu kết quả tìm kiếm vào cache trong 5 phút để giảm tải cho database." |
 | Dùng từ nội bộ chưa giải thích | "full sync", "cờ dirty", "có gap", "cờ dirty bật thì sync lại" | Từ nào người đọc chưa gặp thì là từ khó, dù là tiếng Anh hay tiếng Việt. Giải thích một lần ở chỗ dùng đầu tiên, hoặc thay bằng kết quả: "dữ liệu đã đổi thì sync lại". |
 | Gọi thành phần bằng tên lấy từ code | Tài liệu gọi bộ phận giới hạn số request là "Gatekeeper", vì class trong code tên là `Gatekeeper` | Gọi bằng tên mà ngành vẫn dùng: "Rate limiting". Nếu cần dẫn về code thì ghi tên code trong ngoặc, "Rate limiting (class `Gatekeeper`)", và chỉ ghi như vậy trong tài liệu nội bộ. |
-| Lẫn lịch sử vào tài liệu mô tả | Khung cảnh báo "lỗi này đã xảy ra tuần trước", dòng "Trạng thái ngày 05/03", một mục chữ nhắc lại điều sơ đồ đã thể hiện | Tài liệu mô tả chỉ ghi trạng thái hiện tại. Sự cố và tiến độ thuộc về báo cáo. Riêng việc một tính năng đã release hay còn đang phát triển thì phải ghi, vì đó là trạng thái hiện tại. Điều sơ đồ đã thể hiện thì không viết lại bằng chữ. |
+| Lẫn lịch sử vào tài liệu mô tả | Khung cảnh báo "lỗi này đã xảy ra tuần trước", dòng "Trạng thái ngày 05/03", một mục chữ nhắc lại điều sơ đồ đã thể hiện | Tài liệu mô tả chỉ ghi trạng thái hiện tại. Sự cố và tiến độ thuộc về báo cáo. Riêng việc một tính năng đã released hay còn đang phát triển thì phải ghi, vì đó là trạng thái hiện tại. Điều sơ đồ đã thể hiện thì không viết lại bằng chữ. |
 | Tiêu đề không nói phạm vi | "Các bước kiểm tra" | "Các bước kiểm tra khi đăng nhập" |
 | Tả một thành phần bằng cách nó chạy, không nói việc nó làm | "Health check: mỗi 30 giây, rất nhẹ. Lỗi 3 lần liền thì restart container." | Câu đầu nói nó làm gì, bằng lời thường: "Health check: phát hiện service bị treo." Tần suất, ngưỡng và cơ chế để sau, và chỉ viết khi người đọc cần. |
 | Các mục ngang hàng tả lệch kiểu | Một mục tả bằng cơ chế ("mỗi 30 giây, lỗi 3 lần thì restart"), mục bên cạnh tả bằng thời gian chạy ("chạy khoảng 2 phút mỗi đêm") | Các mục ngang hàng dùng chung một khuôn câu: "Health check: phát hiện service bị treo." và "Backup đêm: sao lưu database." Người đọc so được ngay chỗ khác nhau. |
@@ -165,7 +166,7 @@ Các lỗi dưới đây đều do người đọc thật chỉ ra, phần lớn
 | Mục đích viết chung chung, không gắn với trang nào | "Người đọc tìm được câu trả lời cho 3 câu hỏi: …" rồi bên dưới là danh sách trang con tự sinh | Lập bảng: mỗi trang đi kèm các câu hỏi mà trang đó trả lời. Không ghi số lượng ("3 câu hỏi"), vì thêm một trang là con số sai. |
 | Đặt tên cho một nhóm rồi giải thích nhóm đó trong ngoặc | "Với nhóm request bất thường (client gọi lặp liên tục hoặc gửi payload quá lớn), cache chỉ đỡ được một phần." Người đọc hỏi lại: "là sao?" | Nói thẳng điều xảy ra bằng lời người đọc vẫn nói: "Nếu client gọi lặp liên tục thì cache không đỡ nổi, nên chốt chặn cuối vẫn là rate limit ở gateway." |
 | Gọi một bản build bằng cụm mô tả nội bộ | "bản build giao khách" | Gọi bằng tên kỹ thuật mà người ngoài team cũng hiểu, ví dụ "bản release đã đóng gói thành xcframework". |
-| Dịch thuật ngữ chuyên môn sang tiếng Việt | "dùng công cụ dịch ngược để đọc file đã build" | Dùng tên chuyên môn mà ngành vẫn nói: "dùng công cụ reverse để đọc file đã build". |
+| Dịch thuật ngữ chuyên môn sang tiếng Việt | "dùng công cụ dịch ngược để đọc file đã built" | Dùng tên chuyên môn mà ngành vẫn nói: "dùng công cụ reverse để đọc file đã built". |
 | Viết lại lời của người gửi thành văn viết | Người gửi nháp "chỗ này em chặn luôn ở FE rồi ạ", bản viết lại thành "Phía giao diện đã thực hiện việc ngăn chặn thao tác này." | Tin nhắn và báo cáo gửi trong team là văn nói: giữ cách nói của người gửi ("chặn luôn ở FE") và chỉ sửa chỗ sai hoặc khó hiểu. Xem mục "Văn nói trong báo cáo và tin nhắn". |
 | Câu kỹ thuật không nói hệ quả | "Gateway trả 429 cho mọi request vượt hạn mức. Việc này chặn được client gọi lặp nhưng chưa chặn được client đổi IP." | Nói luôn hệ quả bằng lời thường, bằng một vế "nghĩa là…": "Gateway trả 429 cho mọi request vượt hạn mức, nghĩa là client gọi quá nhiều thì phải chờ mới gửi tiếp được." Câu phân tích trường hợp nào chặn được, trường hợp nào chưa thì để cho tài liệu thiết kế. |
 | Câu tự nói về tài liệu | "Tài liệu này gồm 5 phần.", "Nội dung gồm: …", "(xem mục 4)" | Bỏ câu kể lại cấu trúc. Khi cần dẫn sang chỗ khác thì gọi tên mục, không gọi số. Trang tổng của một bộ tài liệu thì vẫn cần phần tổng quan và mục đích: chủ đề là gì, viết cho ai, người đọc tìm được câu trả lời cho những câu hỏi nào. |
@@ -194,11 +195,11 @@ Các cách nói sau là đặc điểm của văn nói, không phải lỗi. Khi
 |---|---|
 | "có" đứng trước động từ để khẳng định | "gateway có chặn được request lặp" |
 | "luôn" để nói làm ngay hoặc làm hết | "chặn luôn ở FE", "dừng luôn tại backend" |
-| "thử" đứng sau động từ | "team đã test thử đúng cách này" |
+| "thử" đứng sau động từ | "team đã tested thử đúng cách này" |
 | Lặp lại một từ trong câu | "gateway chặn được mọi lượt test, test với traffic thật thì không chặn nhầm" |
 | Câu mở bằng "Nhưng", hoặc có thêm một vế điều kiện ở cuối câu | "Nhưng nếu client đổi IP liên tục thì vẫn qua được nếu chỉ chặn ở gateway." |
 
-Giữ lời của người gửi không có nghĩa là giữ cả lỗi tiếng Anh trong lời đó. Từ tiếng Anh sai ngữ pháp hoặc sai chính tả thì tự sửa, không cần hỏi lại. Việc đã làm xong thì dùng dạng quá khứ: người gửi nháp "lỗi này em fix bằng logic rồi", bản gửi đi là "lỗi này em fixed bằng logic rồi". Tương tự, "merge requets" sửa thành "merge request". Chỉ sửa ngữ pháp và chính tả của từ tiếng Anh, còn cách nói của người gửi thì giữ nguyên.
+Giữ lời của người gửi không có nghĩa là giữ cả lỗi tiếng Anh trong lời đó. Từ tiếng Anh sai ngữ pháp hoặc sai chính tả thì tự sửa, không cần hỏi lại. Việc đã làm xong thì dùng dạng quá khứ: người gửi nháp "lỗi này em fix bằng logic rồi", bản gửi đi là "lỗi này em fixed bằng logic rồi". "Fixed" chỉ là một ví dụ: động từ tiếng Anh nào cũng đổi theo thì, như "đã merged", "đã released", "đã tested". Tương tự, "merge requets" sửa thành "merge request". Chỉ sửa ngữ pháp và chính tả của từ tiếng Anh, còn cách nói của người gửi thì giữ nguyên.
 
 Viết văn nói không có nghĩa là bỏ các quy tắc khác. Kết luận vẫn lên đầu, con số và ngày vẫn phải có. Từ nào cũng phải là từ người đọc hiểu, nên cụm chỉ team mình dùng như "bản build giao khách" thì phải đổi sang tên mà người ngoài team cũng hiểu. Lỗi chính tả, câu vỡ, ngoặc mở mà không đóng và chỗ sai sự thật thì vẫn phải sửa.
 
@@ -210,7 +211,7 @@ Các lỗi sau không nằm ở câu chữ mà ở điều được viết ra. C
 |---|---|---|
 | Bào chữa cho điều không ai hỏi | Người đọc chỉ hỏi "thư viện có cần quyền đọc danh bạ không". Tài liệu viết thêm: "Đây không phải theo dõi người dùng. Thư viện chỉ đọc tên, không đọc số điện thoại, nên không xác định được ai." | Chỉ trả lời câu được hỏi. Câu chống trước một lời buộc tội không ai nêu làm tài liệu dài ra, và còn gợi cho người đọc nghi ngờ đúng điều đó. |
 | Đoán mục đích từ một cái tên rồi viết như sự thật | Thấy field `retry_policy` trong response rồi viết: "Server dùng field này để quyết định số lần client thử lại." Chưa ai kiểm tra điều đó. | Chỉ viết điều đã kiểm tra. Nếu chưa rõ mục đích thì ghi đúng như vậy: "Chưa kiểm tra field này dùng để làm gì." Một câu đoán sai ở đầu trang làm sai cả trang. |
-| Viết điều đang làm hoặc dự kiến làm như điều đã có | "Khi phát hiện lỗi, service tự chuyển sang server dự phòng." Tính năng này đang phát triển, chưa release. | Tiếng Việt không chia thì, nên câu không có "đã", "đang", "sẽ" được đọc là điều đang có thật. Trước khi viết một hành vi của hệ thống, hỏi rõ nó đã release, đang phát triển hay mới dự kiến, rồi ghi đúng như vậy: "Theo thiết kế, service sẽ tự chuyển sang server dự phòng. Tính năng này đang phát triển." |
+| Viết điều đang làm hoặc dự kiến làm như điều đã có | "Khi phát hiện lỗi, service tự chuyển sang server dự phòng." Tính năng này đang phát triển, chưa release. | Tiếng Việt không chia thì, nên câu không có "đã", "đang", "sẽ" được đọc là điều đang có thật. Trước khi viết một hành vi của hệ thống, hỏi rõ nó đã released, đang phát triển hay mới dự kiến, rồi ghi đúng như vậy: "Theo thiết kế, service sẽ tự chuyển sang server dự phòng. Tính năng này đang phát triển." |
 | Viết khi chưa xác định phạm vi | Trang chỉ viết cho iOS, trong khi cả bộ tài liệu dùng chung cho iOS và Android | Trước khi viết, xác định tài liệu dành cho nền tảng nào và cho ai. Phần chung đặt lên đầu, phần riêng của từng nền tảng tách thành mục riêng. |
 | Lấy trạng thái từ ghi chú cũ | Báo cáo ghi "phía app đã nối xong với API thanh toán" vì một ghi chú cũ ghi như vậy, trong khi API đó chưa làm xong. Người đọc hỏi lại: "API đã xong đâu mà nối?" | Trạng thái của một việc còn phụ thuộc team khác thì lấy từ người phụ trách hoặc từ lần kiểm tra mới nhất. Ghi chú và review cũ chỉ là manh mối. Chưa xác nhận được thì ghi "chưa xác nhận". |
 | Đưa chi tiết triển khai vào báo cáo cho người quyết định | Báo cáo tiến độ gửi PM có đoạn giải thích field nào backend nên bỏ qua, và một giới hạn chi tiết của thư viện bên thứ ba. Người đọc bảo bỏ, vì báo cáo này chưa cần bàn tới. | Báo cáo cho người quyết định chỉ giữ điều họ cần để quyết định. Ngoại lệ khi triển khai và giới hạn chi tiết của một công nghệ thì để cho tài liệu thiết kế, hoặc bàn riêng với team làm. |
@@ -285,7 +286,7 @@ Tóm tắt sáu nguyên tắc:
 - Con số thay cho tính từ: "xong 9/12 task", không phải "gần xong".
 - Rõ người, rõ việc, rõ thời hạn.
 - Tách điều đã thấy khỏi điều mình đoán.
-- Nói rõ đã kiểm chứng đến đâu: "42/42 unit test pass, chưa chạy UI test".
+- Nói rõ đã kiểm chứng đến đâu: "42/42 unit test passed, chưa chạy UI test".
 - Tin xấu cũng phải báo.
 
 ## 5. Dùng làm cấu hình cho Claude
@@ -328,7 +329,7 @@ theo `~/.claude/skills/asd-ste100/languages/vi/style-docs.md`:
 - Không đoán mục đích từ tên field hay tên function rồi viết như sự thật. Chưa kiểm tra thì ghi
   "chưa kiểm tra".
 - Không viết điều đang phát triển hoặc dự kiến như điều đã có. Trước khi mô tả một hành vi,
-  xác định nó đã release, đang phát triển hay dự kiến, rồi ghi rõ ("Theo thiết kế...", "sẽ...").
+  xác định nó đã released, đang phát triển hay dự kiến, rồi ghi rõ ("Theo thiết kế...", "sẽ...").
 - Trước khi viết, xác định tài liệu dành cho nền tảng nào và cho ai. Phần chung lên đầu,
   phần riêng của từng nền tảng tách mục.
 - Bảng ưu nhược điểm: nhược điểm là hậu quả xấu cho người dùng hoặc hệ thống, không phải công sức
@@ -340,7 +341,8 @@ theo `~/.claude/skills/asd-ste100/languages/vi/style-docs.md`:
   viết văn nói, như khi nói trực tiếp với người đọc. Người gửi đã giải thích bằng lời của họ
   thì dùng đúng lời đó, chỉ sửa chỗ sai hoặc khó hiểu. Khi soát, không coi các cách nói như
   "có chặn", "chặn luôn", "test thử" hay một từ lặp lại là lỗi. Từ tiếng Anh trong lời người gửi
-  mà sai ngữ pháp hoặc chính tả thì tự sửa ("đã fix" thành "đã fixed"), không đổi cách nói.
+  mà sai ngữ pháp hoặc chính tả thì tự sửa, không đổi cách nói. Động từ tiếng Anh đổi theo thì:
+  "đã fix" thành "đã fixed", "đã merge" thành "đã merged".
   Tài liệu (README, tài liệu thiết kế, hướng dẫn) thì không viết văn nói.
 - Tin nhắn xin quyết định (chat, comment trên ticket): chỉ nói cách làm đề xuất giải quyết được gì,
   nó khác hệ thống hiện tại ở đâu, và với mỗi câu trả lời thì sẽ làm gì. Không đưa bằng chứng khi

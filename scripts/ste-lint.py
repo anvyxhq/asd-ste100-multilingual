@@ -222,9 +222,9 @@ VI_REPORT_RULES = [
      re.compile(r"\b(?:sẽ sớm|sớm nhất có thể|càng sớm càng tốt|thời gian tới|sắp tới|gần đây|một thời gian)\b", re.I),
      "Thời gian mơ hồ. Ghi ngày giờ cụ thể (\"trước 17h ngày 12/11\")."),
     ("unverified-claim", "advisory",
-     re.compile(r"\b(?:chạy ổn|hoạt động tốt|hoạt động bình thường|không có vấn đề gì|đã test xong|kết quả (?:test )?tốt"
+     re.compile(r"\b(?:chạy ổn|hoạt động tốt|hoạt động bình thường|không có vấn đề gì|đã test(?:ed)? xong|kết quả (?:test )?tốt"
                 r"|mọi thứ (?:đã )?ổn)\b", re.I),
-     "Lời khẳng định chưa kèm cách kiểm chứng. Nêu đã kiểm tra bằng cách nào (\"42/42 unit test pass\"), hoặc ghi rõ chưa kiểm chứng."),
+     "Lời khẳng định chưa kèm cách kiểm chứng. Nêu đã kiểm tra bằng cách nào (\"42/42 unit test passed\"), hoặc ghi rõ chưa kiểm chứng."),
 ]
 
 # One concept, one word. Entries that only differ in tone placement
@@ -3964,11 +3964,12 @@ def selftest():
     # report profile: vague words are flagged only there; officialese everywhere
     vague = "Gần xong, còn một số lỗi. Sẽ sớm khắc phục. Đã test xong, chạy ổn."
     assert [f["rule"] for f in lint(vague, lang="vi", profile="docs")[0]] == []
+    assert [f["rule"] for f in lint("Đã tested xong.", lang="vi", profile="report")[0]] == ["unverified-claim"]
     assert [f["rule"] for f in lint(vague, lang="vi", profile="report")[0]] == [
         "vague-quantity", "vague-quantity", "vague-time", "unverified-claim", "unverified-claim"]
     assert [f["rule"] for f in lint("Người dùng phải chờ hàng chục giây.", lang="vi", profile="report")[0]] == ["vague-quantity"]
     assert lint("Người dùng phải chờ hàng chục giây.", lang="vi", profile="docs")[0] == []
-    concrete = "Xong 9/12 task. Còn bug #125, mức Major. Dự kiến xong ngày 14/11. 42/42 unit test pass."
+    concrete = "Xong 9/12 task. Còn bug #125, mức Major. Dự kiến xong ngày 14/11. 42/42 unit test passed."
     assert lint(concrete, lang="vi", profile="report")[0] == []
     assert [f["rule"] for f in lint("Nhóm đã cơ bản hoàn thành và sẽ đẩy mạnh trong thời gian tới.", lang="vi")[0]] == [
         "officialese", "officialese", "officialese"]

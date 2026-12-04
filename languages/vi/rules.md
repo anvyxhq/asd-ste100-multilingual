@@ -204,7 +204,7 @@ Người viết dùng "có thể", "có lẽ", "có khả năng", "có thể đ�
 | `officialese` | advisory | lối văn báo cáo hành chính: "cơ bản hoàn thành", "kịp thời", "đẩy mạnh", "trong thời gian tới" |
 | `vague-quantity` | advisory, chỉ với `--profile report` | "một số", "khá nhiều", "đáng kể", "gần xong", "hàng chục" |
 | `vague-time` | advisory, chỉ với `--profile report` | "sẽ sớm", "sắp tới", "gần đây" |
-| `unverified-claim` | advisory, chỉ với `--profile report` | "chạy ổn", "hoạt động tốt", "đã test xong" |
+| `unverified-claim` | advisory, chỉ với `--profile report` | "chạy ổn", "hoạt động tốt", "đã tested xong" |
 | `terse-pointer` | advisory | câu cụt kiểu ghi chú: "Muốn thêm ngôn ngữ? Xem README.", "MIT — xem LICENSE." |
 | `opaque-label` | advisory | nhãn chữ cái hoặc số thay cho tên: "Cách A", "Phương án 2", "option B" |
 | `meta-sentence` | advisory | câu tự nói về tài liệu: "Tài liệu này gồm 5 phần", "Nội dung gồm:", "xem mục 4" |
