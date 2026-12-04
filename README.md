@@ -2,7 +2,7 @@
 
 [Tiếng Việt](README.vi.md) · **English**
 
-> **Multilingual fork.** This fork turns the skill into a multilingual framework. English stays the core. Each other language lives in its own folder under [`languages/`](languages/README.md) with its own rules, examples, and linter rules (`--lang auto|en|vi`). Supported now: English, Vietnamese ([`languages/vi/`](languages/vi/rules.md)). Install from [`anvyxhq/asd-ste100-multilingual`](https://github.com/anvyxhq/asd-ste100-multilingual).
+> **Multilingual fork.** This fork of [`danyuchn/asd-ste100-skill`](https://github.com/danyuchn/asd-ste100-skill) turns the skill into a multilingual framework. English stays the core. Each other language lives in its own folder under [`languages/`](languages/README.md) with its own rules, examples, and linter rules (`--lang auto|en|vi`). Supported now: English, Vietnamese ([`languages/vi/`](languages/vi/rules.md)). Install from [`anvyxhq/asd-ste100-multilingual`](https://github.com/anvyxhq/asd-ste100-multilingual).
 
 A Claude Code skill that rewrites dense, ambiguous English into [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/) (STE) — the controlled-language standard the aerospace and defense industry built so aircraft maintenance instructions cannot be misread.
 
@@ -58,7 +58,7 @@ Full rule summary and citations: [`references/writing-rules.md`](references/writ
 The fastest way to install this skill is the [skills CLI](https://skills.sh/) — no clone, no path setup. Run it from your project root:
 
 ```bash
-npx skills add danyuchn/asd-ste100-skill
+npx skills add anvyxhq/asd-ste100-multilingual
 ```
 
 This pulls the skill from the GitHub repo and installs it for the current project. The CLI sends anonymous install telemetry (skill name and timestamp, no personal or device information) to help rank skills on the skills.sh leaderboard. Set `DISABLE_TELEMETRY=1` to opt out.
@@ -68,10 +68,18 @@ Update later with `npx skills update`.
 ### Clone
 
 ```bash
-git clone https://github.com/danyuchn/asd-ste100-skill ~/.claude/skills/asd-ste100
+git clone https://github.com/anvyxhq/asd-ste100-multilingual ~/.claude/skills/asd-ste100
 ```
 
 This clones the repo into `~/.claude/skills/`, making the skill available in every Claude Code project. Best for contributors and anyone who wants a live checkout that updates with `git pull`.
+
+### Claude Code Plugin
+
+```text
+/plugin install asd-ste100-multilingual --marketplace anvyxhq/asd-ste100-multilingual
+```
+
+This command installs the skill as a plugin for every Claude Code project on the machine. It needs Claude Code 2.1.275 or later.
 
 ## Usage
 

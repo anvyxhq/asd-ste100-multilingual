@@ -83,6 +83,14 @@ git clone https://github.com/anvyxhq/asd-ste100-multilingual ~/.claude/skills/as
 
 Khi cần cập nhật, bạn chạy `git pull` trong thư mục đó.
 
+**Cài dạng plugin của Claude Code** (cho mọi project trên máy):
+
+```text
+/plugin install asd-ste100-multilingual --marketplace anvyxhq/asd-ste100-multilingual
+```
+
+Lệnh này cần Claude Code 2.1.275 trở lên.
+
 ## Sử dụng
 
 Trong Claude Code, bạn dán đoạn văn bản cần sửa rồi nêu yêu cầu, bằng tiếng Việt hay tiếng Anh đều được:
