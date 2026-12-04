@@ -166,7 +166,7 @@ Các lỗi dưới đây đều do người đọc thật chỉ ra, phần lớn
 | Đặt tên cho một nhóm rồi giải thích nhóm đó trong ngoặc | "Với nhóm request bất thường (client gọi lặp liên tục hoặc gửi payload quá lớn), cache chỉ đỡ được một phần." Người đọc hỏi lại: "là sao?" | Nói thẳng điều xảy ra bằng lời người đọc vẫn nói: "Nếu client gọi lặp liên tục thì cache không đỡ nổi, nên chốt chặn cuối vẫn là rate limit ở gateway." |
 | Gọi một bản build bằng cụm mô tả nội bộ | "bản build giao khách" | Gọi bằng tên kỹ thuật mà người ngoài team cũng hiểu, ví dụ "bản release đã đóng gói thành xcframework". |
 | Dịch thuật ngữ chuyên môn sang tiếng Việt | "dùng công cụ dịch ngược để đọc file đã build" | Dùng tên chuyên môn mà ngành vẫn nói: "dùng công cụ reverse để đọc file đã build". |
-| Viết lại tin nhắn của người gửi thành văn viết | Người gửi nháp "chỗ này em chặn luôn ở FE rồi ạ", bản viết lại thành "Phía giao diện đã thực hiện việc ngăn chặn thao tác này." | Tin nhắn là văn nói: giữ cách nói của người gửi ("chặn luôn ở FE") và chỉ sửa chỗ sai hoặc khó hiểu. |
+| Viết lại lời của người gửi thành văn viết | Người gửi nháp "chỗ này em chặn luôn ở FE rồi ạ", bản viết lại thành "Phía giao diện đã thực hiện việc ngăn chặn thao tác này." | Tin nhắn và báo cáo gửi trong team là văn nói: giữ cách nói của người gửi ("chặn luôn ở FE") và chỉ sửa chỗ sai hoặc khó hiểu. Xem mục "Văn nói trong báo cáo và tin nhắn". |
 | Câu kỹ thuật không nói hệ quả | "Gateway trả 429 cho mọi request vượt hạn mức. Việc này chặn được client gọi lặp nhưng chưa chặn được client đổi IP." | Nói luôn hệ quả bằng lời thường, bằng một vế "nghĩa là…": "Gateway trả 429 cho mọi request vượt hạn mức, nghĩa là client gọi quá nhiều thì phải chờ mới gửi tiếp được." Câu phân tích trường hợp nào chặn được, trường hợp nào chưa thì để cho tài liệu thiết kế. |
 | Câu tự nói về tài liệu | "Tài liệu này gồm 5 phần.", "Nội dung gồm: …", "(xem mục 4)" | Bỏ câu kể lại cấu trúc. Khi cần dẫn sang chỗ khác thì gọi tên mục, không gọi số. Trang tổng của một bộ tài liệu thì vẫn cần phần tổng quan và mục đích: chủ đề là gì, viết cho ai, người đọc tìm được câu trả lời cho những câu hỏi nào. |
 
@@ -179,6 +179,24 @@ Cách tự kiểm tra: đọc to từng câu rồi tự hỏi "mình có nói c�
 Việc tự kiểm tra áp dụng cả khi sửa, không chỉ khi viết mới. Mỗi lần sửa xong một chỗ, hãy chạy lại linter, đọc lại phần vừa sửa theo bảng trên, rồi tìm xem trong file còn chỗ nào mắc cùng lỗi đó không. Người đọc chỉ ra một lỗi thì thường trong file còn vài chỗ giống vậy.
 
 Khi người đọc gửi lại bản họ đã tự sửa thì lấy bản đó làm gốc. Chỉ báo những lỗi thật: sai chính tả, câu vỡ, ngoặc mở mà không đóng, sai sự thật. Chỗ nào người đọc đã xem gợi ý mà vẫn giữ cách viết của mình thì coi là chủ ý, không gợi ý lại.
+
+### Văn nói trong báo cáo và tin nhắn
+
+Tin nhắn và báo cáo gửi trong team viết bằng văn nói, nghĩa là viết như khi nói trực tiếp với người đọc. Quy tắc này dùng cho tin nhắn chat, comment trên ticket và báo cáo gửi PM hoặc lead, kể cả khi đăng lại báo cáo đó lên wiki nội bộ.
+
+Khi người gửi đã giải thích một ý bằng lời của mình thì dùng đúng lời đó. Ví dụ người gửi nói "nếu client gọi lặp liên tục thì cache không đỡ nổi, nên chốt chặn cuối vẫn là rate limit ở gateway". Hãy đưa nguyên câu đó vào báo cáo, đừng đổi thành "Đối với các kịch bản truy cập bất thường, cơ chế bộ nhớ đệm chỉ giảm thiểu được một phần."
+
+Các cách nói sau là đặc điểm của văn nói, không phải lỗi. Khi soát bản do người gửi viết, đừng gợi ý sửa những chỗ này:
+
+| Cách nói | Ví dụ |
+|---|---|
+| "có" đứng trước động từ để khẳng định | "gateway có chặn được request lặp" |
+| "luôn" để nói làm ngay hoặc làm hết | "chặn luôn ở FE", "dừng luôn tại backend" |
+| "thử" đứng sau động từ | "team đã test thử đúng cách này" |
+| Lặp lại một từ trong câu | "gateway chặn được mọi lượt test, test với traffic thật thì không chặn nhầm" |
+| Câu mở bằng "Nhưng", hoặc có thêm một vế điều kiện ở cuối câu | "Nhưng nếu client đổi IP liên tục thì vẫn qua được nếu chỉ chặn ở gateway." |
+
+Viết văn nói không có nghĩa là bỏ các quy tắc khác. Kết luận vẫn lên đầu, con số và ngày vẫn phải có. Từ nào cũng phải là từ người đọc hiểu, nên cụm chỉ team mình dùng như "bản build giao khách" thì phải đổi sang tên mà người ngoài team cũng hiểu. Lỗi chính tả, câu vỡ, ngoặc mở mà không đóng và chỗ sai sự thật thì vẫn phải sửa.
 
 ### Lỗi về nội dung
 
@@ -241,7 +259,8 @@ Quy tắc chung:
 
 - Hướng dẫn: gọi người đọc là "bạn", nhưng không đặt "bạn" ở mọi câu.
 - Blog và chia sẻ nội bộ: cả hai blog trong mẫu xưng "mình" và gọi "bạn". "Tôi" rất hiếm.
-- Tài liệu chính thức và báo cáo: xưng "chúng tôi" hoặc tên nhóm. Không dùng "quý vị".
+- Tài liệu chính thức: xưng "chúng tôi" hoặc tên nhóm. Không dùng "quý vị".
+- Báo cáo và tin nhắn gửi trong team: xưng hô như ngoài đời với người nhận ("em", "mình"), và gọi nhóm mình là "team".
 
 ## 3. Định dạng
 
@@ -313,9 +332,13 @@ theo `~/.claude/skills/asd-ste100/languages/vi/style-docs.md`:
 - Báo cáo: theo `style-reports.md` cùng thư mục. Kết luận lên đầu, con số thay cho tính từ,
   mỗi việc có người phụ trách và ngày cụ thể. Khi báo "đã xong", nói rõ đã kiểm chứng bằng
   cách nào, phần nào chưa kiểm chứng và bước nào đã bỏ qua.
+- Báo cáo và tin nhắn gửi trong team (chat, comment trên ticket, báo cáo cho PM hoặc lead):
+  viết văn nói, như khi nói trực tiếp với người đọc. Người gửi đã giải thích bằng lời của họ
+  thì dùng đúng lời đó, chỉ sửa chỗ sai hoặc khó hiểu. Khi soát, không coi các cách nói như
+  "có chặn", "chặn luôn", "test thử" hay một từ lặp lại là lỗi.
 - Tin nhắn xin quyết định (chat, comment trên ticket): chỉ nói cách làm đề xuất giải quyết được gì,
   nó khác hệ thống hiện tại ở đâu, và với mỗi câu trả lời thì sẽ làm gì. Không đưa bằng chứng khi
-  chưa ai hỏi. Viết giọng nhắn đồng nghiệp, không viết giọng báo cáo.
+  chưa ai hỏi. Viết giọng nhắn đồng nghiệp, không viết giọng văn bản.
 - Sau khi viết mới hoặc sửa một tài liệu, tự kiểm tra trước khi báo xong: chạy
   `python3 ~/.claude/skills/asd-ste100/scripts/ste-lint.py --lang vi --profile docs <file>`,
   rồi đọc lại từng câu theo 9 câu hỏi ở mục "Kiểm tra trước khi báo xong". Linter qua không có

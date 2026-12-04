@@ -1,6 +1,6 @@
 # Viết báo cáo cụ thể bằng tiếng Việt
 
-Tài liệu này hướng dẫn cách viết bốn loại báo cáo trong nhóm phần mềm: báo cáo tiến độ, báo cáo sự cố, báo cáo kết quả kiểm thử hoặc đo hiệu năng, và báo cáo sau khi làm xong một việc. Tài liệu cũng hướng dẫn cách viết tin nhắn xin người phụ trách quyết định. Phần câu chữ và thuật ngữ theo [`style-docs.md`](style-docs.md). Tài liệu này chỉ nói thêm về một việc: làm sao để báo cáo cụ thể.
+Tài liệu này hướng dẫn cách viết bốn loại báo cáo trong nhóm phần mềm: báo cáo tiến độ, báo cáo sự cố, báo cáo kết quả kiểm thử hoặc đo hiệu năng, và báo cáo sau khi làm xong một việc. Tài liệu cũng hướng dẫn cách viết tin nhắn xin người phụ trách quyết định. Phần câu chữ và thuật ngữ theo [`style-docs.md`](style-docs.md). Báo cáo gửi trong team thì viết bằng văn nói, theo [mục "Văn nói trong báo cáo và tin nhắn"](style-docs.md#văn-nói-trong-báo-cáo-và-tin-nhắn) của file đó. Tài liệu này chỉ nói thêm về một việc: làm sao để báo cáo cụ thể. Cụ thể không có nghĩa là trang trọng: con số, người phụ trách và ngày vẫn viết được bằng câu nói thường.
 
 Một báo cáo cụ thể trả lời được ba câu hỏi của người đọc: chuyện gì đã xảy ra, dựa vào đâu mà biết, và tôi cần làm gì.
 
