@@ -186,6 +186,8 @@ Khi báo một tỷ lệ, luôn kèm số gốc. "Nhanh hơn 40%" chưa đủ, h
 
 Riêng khi kết quả là tất cả hoặc không lượt nào thì viết bằng lời: "chặn được trên mọi lượt test" thay cho "10/10 lượt", "không đạt lượt nào" thay cho "0/10 lượt". Kết quả một phần thì vẫn ghi số kèm số gốc: "đạt 9/10 lượt test".
 
+Mỗi ô nhận xét trong bảng kết quả chỉ cần một câu đơn giản nói kết quả và lý do, bằng lời của người làm test: "Ảnh bị mờ nên model bắt được." Đừng thêm mã lỗi đó thuộc nhóm nào, người dùng có được làm lại không, hay bước kiểm tra nào chưa chạy. Khi số lượt chưa đủ để kết luận thì mục kết luận ghi "Chưa có kết luận", còn điều quan sát được thì ghi vào cột nhận xét.
+
 ```markdown
 ## Kết quả đo parser v2
 
