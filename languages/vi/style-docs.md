@@ -33,6 +33,9 @@ Linter chỉ bắt được một phần nhỏ các lỗi trong tài liệu này
 7. Câu này mô tả trạng thái hiện tại, hay đang kể lịch sử, tiến độ, ngày tháng?
 8. Nếu đây là bản sửa, nó có dài hơn bản trước không? Nếu dài hơn thì mỗi chi tiết thêm vào có trả lời điều người đọc hỏi không? Không trả lời thì bỏ.
 9. Chữ trong sơ đồ và bảng đã được rà theo đúng các câu hỏi trên chưa?
+10. Số trong câu tóm tắt có khớp với bảng không? Cộng các phần lại có ra tổng không?
+11. Bản sửa này có đổi một sự thật nào không? Nếu có thì còn câu nào trong trang vẫn dựa vào điều cũ?
+12. Mỗi link đã mở thử chưa, và người đọc có quyền mở link đó không?
 
 ## 1. Thuật ngữ: tiếng Anh khi nói về kỹ thuật
 
@@ -349,7 +352,8 @@ theo `~/.claude/skills/asd-ste100/languages/vi/style-docs.md`:
 - Báo cáo: theo `style-reports.md` cùng thư mục. Kết luận lên đầu, con số thay cho tính từ,
   mỗi việc có người phụ trách và ngày cụ thể. Khi báo "đã xong", nói rõ đã kiểm chứng bằng
   cách nào, phần nào chưa kiểm chứng và bước nào đã bỏ qua.
-  Ô nhận xét trong bảng kết quả test chỉ cần một câu đơn giản nói kết quả và lý do.
+  Ô nhận xét trong bảng kết quả test: mỗi ý một dòng ngắn nói kết quả và lý do, các dòng cùng loại
+  dùng chung một khuôn.
   Chưa đủ lượt để kết luận thì ghi "Chưa có kết luận".
 - Báo cáo và tin nhắn gửi trong team (chat, comment trên ticket, báo cáo cho PM hoặc lead):
   viết văn nói, như khi nói trực tiếp với người đọc. Người gửi đã giải thích bằng lời của họ
@@ -363,7 +367,7 @@ theo `~/.claude/skills/asd-ste100/languages/vi/style-docs.md`:
   chưa ai hỏi. Viết giọng nhắn đồng nghiệp, không viết giọng văn bản.
 - Sau khi viết mới hoặc sửa một tài liệu, tự kiểm tra trước khi báo xong: chạy
   `python3 ~/.claude/skills/asd-ste100/scripts/ste-lint.py --lang vi --profile docs <file>`,
-  rồi đọc lại từng câu theo 9 câu hỏi ở mục "Kiểm tra trước khi báo xong". Linter qua không có
+  rồi đọc lại từng câu theo 12 câu hỏi ở mục "Kiểm tra trước khi báo xong". Linter qua không có
   nghĩa là tài liệu đạt: phần lớn lỗi chỉ thấy được khi đọc lại. Rà cả chữ trong sơ đồ và bảng.
   Sửa một câu cũng phải kiểm tra, và kiểm tra cả những chỗ khác trong file có cùng lỗi.
 - Không áp dụng cho chuỗi giao diện app: app có quy ước riêng.

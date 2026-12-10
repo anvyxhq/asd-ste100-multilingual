@@ -186,7 +186,7 @@ Khi báo một tỷ lệ, luôn kèm số gốc. "Nhanh hơn 40%" chưa đủ, h
 
 Riêng khi kết quả là tất cả hoặc không lượt nào thì viết bằng lời: "chặn được trên mọi lượt test" thay cho "10/10 lượt", "không đạt lượt nào" thay cho "0/10 lượt". Kết quả một phần thì vẫn ghi số kèm số gốc: "đạt 9/10 lượt test".
 
-Mỗi ô nhận xét trong bảng kết quả chỉ cần một câu đơn giản nói kết quả và lý do, bằng lời của người làm test: "Ảnh bị mờ nên model bắt được." Đừng thêm mã lỗi đó thuộc nhóm nào, người dùng có được làm lại không, hay bước kiểm tra nào chưa chạy. Khi số lượt chưa đủ để kết luận thì mục kết luận ghi "Chưa có kết luận", còn điều quan sát được thì ghi vào cột nhận xét.
+Ô nhận xét trong bảng kết quả viết bằng lời của người làm test, mỗi ý một dòng ngắn nói kết quả và lý do: "Ảnh bị mờ nên model bắt được." Khi nhiều dòng của bảng có cùng loại nhận xét thì dùng chung một khuôn và một thứ tự, ví dụ dòng đầu nói lượt đã qua bước nào, dòng sau nói bước nào chặn và vì sao. Đừng thêm mã lỗi đó thuộc nhóm nào, người dùng có được làm lại không, hay bước kiểm tra nào chưa chạy. Khi số lượt chưa đủ để kết luận thì mục kết luận ghi "Chưa có kết luận", còn điều quan sát được thì ghi vào cột nhận xét.
 
 ```markdown
 ## Kết quả đo parser v2
@@ -208,6 +208,20 @@ Một nửa số lần chạy của v2 nằm trong khoảng 370–450 ms.
 
 **Chạy lại:** `make bench CORPUS=prod-2026-02` tại commit 4f2a9c.
 ```
+
+### Viết một phát hiện
+
+Một phát hiện trong báo cáo kiểm thử gồm ba phần trong cùng một ý: điều đã thấy, điều đó lệch với gì, và nên làm gì.
+
+- **Lệch tài liệu thì viết theo khuôn "mặc dù tài liệu ghi X, nhưng thực tế Y".** Người đọc thấy ngay chỗ lệch so với điều hai bên đã thống nhất: "Mặc dù tài liệu API ghi lỗi 429 là khoá token, nhưng gửi tiếp request bằng token đó thì server vẫn xử lý bình thường."
+- **Đề xuất đi kèm ngay trong ý đó, bằng "nên":** "Đã khoá thì nên từ chối luôn mọi request sau đó." Không gom đề xuất ra một mục riêng ở cuối, vì người đọc phải dò lại xem đề xuất nào ứng với phát hiện nào.
+- **Chỉ ghi lỗi của thành phần đang được kiểm thử.** Thành phần ngoài phạm vi, hoặc chưa làm xong, thì chỉ nhắc như một điều kiện: "nếu client gửi lại thì server vẫn nhận". Đừng viết thành lỗi của nó, vì đợt kiểm thử không đo thành phần đó.
+- **Trong tin nhắn gửi trong team, ý kiến riêng mở đầu bằng "em thấy" hoặc "mình thấy",** để tách khỏi phần đã đo: "phần này em thấy backend cũng nên chặn luôn".
+
+| Viết chưa rõ | Viết rõ |
+|---|---|
+| Server chưa khoá token sau khi trả 429. | Mặc dù tài liệu API ghi lỗi 429 là khoá token, nhưng gửi tiếp request bằng token đó thì server vẫn xử lý bình thường. Đã khoá thì nên từ chối luôn mọi request sau đó. |
+| Client cho gửi lại nên request lọt qua. | Nếu client cho gửi lại thì server vẫn nhận, và request đó lọt qua. |
 
 ## Báo cáo sau khi làm xong một việc
 
