@@ -1,6 +1,6 @@
 # Viết báo cáo cụ thể bằng tiếng Việt
 
-Tài liệu này hướng dẫn cách viết bốn loại báo cáo trong nhóm phần mềm: báo cáo tiến độ, báo cáo sự cố, báo cáo kết quả kiểm thử hoặc đo hiệu năng, và báo cáo sau khi làm xong một việc. Tài liệu cũng hướng dẫn cách viết tin nhắn xin người phụ trách quyết định. Phần câu chữ và thuật ngữ theo [`style-docs.md`](style-docs.md). Báo cáo gửi trong team thì viết bằng văn nói, theo [mục "Văn nói trong báo cáo và tin nhắn"](style-docs.md#văn-nói-trong-báo-cáo-và-tin-nhắn) của file đó. Tài liệu này chỉ nói thêm về một việc: làm sao để báo cáo cụ thể. Cụ thể không có nghĩa là trang trọng: con số, người phụ trách và ngày vẫn viết được bằng câu nói thường.
+Tài liệu này hướng dẫn cách viết bốn loại báo cáo trong nhóm phần mềm: báo cáo tiến độ, báo cáo sự cố, báo cáo kết quả kiểm thử hoặc đo hiệu năng, và báo cáo sau khi làm xong một việc. Tài liệu cũng hướng dẫn cách viết hai loại tin nhắn: xin người phụ trách quyết định, và báo vướng để nhờ giúp. Phần câu chữ và thuật ngữ theo [`style-docs.md`](style-docs.md). Báo cáo gửi trong team thì viết bằng văn nói, theo [mục "Văn nói trong báo cáo, tin nhắn và wiki"](style-docs.md#văn-nói-trong-báo-cáo-tin-nhắn-và-wiki) của file đó. Tài liệu này chỉ nói thêm về một việc: làm sao để báo cáo cụ thể. Cụ thể không có nghĩa là trang trọng: con số, người phụ trách và ngày vẫn viết được bằng câu nói thường.
 
 Một báo cáo cụ thể trả lời được ba câu hỏi của người đọc: chuyện gì đã xảy ra, dựa vào đâu mà biết, và tôi cần làm gì.
 
@@ -286,6 +286,55 @@ là do giới hạn của model.
 | Giọng văn bản trong tin nhắn chat | "Lỗi này có thể sửa bằng cách...", hai câu "Nếu anh đồng ý... Nếu không thì..." | Viết như khi nhắn đồng nghiệp: "Cái này có một cách fix là...". Gộp hai lựa chọn vào một câu: "..., còn không thì...". |
 
 Báo cáo sau khi làm xong một việc thì phải nói đã kiểm chứng bằng cách nào, vì người đọc dựa vào đó để tin rằng việc đã xong. Tin nhắn xin quyết định thì khác: người đọc chưa cần bằng chứng để trả lời "có" hay "không", nên bạn giữ bằng chứng lại cho tới khi họ hỏi.
+
+## Tin nhắn báo vướng và nhờ giúp
+
+Loại này dùng khi công việc bị vướng ở một chỗ bạn không có quyền xử lý, và bạn cần tìm đúng người để nhờ. Tin nhắn gồm ba đoạn văn xuôi, mỗi đoạn một hai câu:
+
+1. Đang vướng gì, và vì thế công việc bị ảnh hưởng ra sao.
+2. Gỡ bằng cách nào, kèm link vào thẳng trang cần thao tác.
+3. Bạn đã thử tới đâu, rồi hỏi một câu mà người đọc trả lời được ngay.
+
+AI hay viết loại này thành một bản thông báo có tiêu đề và gạch đầu dòng. Ví dụ dưới đây là tin nhắn về việc hết lượt build trên CI. Bản đầu do AI viết, bản sau là bản gửi đi:
+
+```text
+Mọi người ơi, về chuyện CI giới hạn lượt build: muốn có thêm lượt thì công ty phải đăng ký với
+nhà cung cấp, và chỉ admin mới đăng ký được.
+
+**CI đang giới hạn gì**
+- Bị giới hạn: build trên máy macOS, tối đa 50 lượt mỗi ngày.
+- Không bị giới hạn: build trên máy Linux.
+
+**Đăng ký gói nào, ở đâu**
+Vào https://ci.example.com/plans rồi chọn một trong hai gói:
+- Gói Team: 200 lượt mỗi ngày, duyệt trong 2 ngày.
+- Gói Business: không giới hạn, cần giấy tờ của công ty, duyệt trong 2 tuần.
+
+**Việc cần làm**
+Nhờ admin đăng ký giúp. Phần mô tả nhu cầu trong đơn thì mình viết.
+```
+
+```text
+Các anh ơi, về việc build app trên CI: hiện tại cứ hết 50 lượt trong ngày là CI chặn luôn. Vì vậy
+bản vá buổi chiều em phải build trên máy em, không thể ổn định như build trên CI được.
+
+Thực ra bên CI vẫn cho thêm lượt, nhưng phải đăng ký và được duyệt qua link:
+https://ci.example.com/plans/team/apply
+
+Em thử đăng ký bằng tài khoản cá nhân thì được rồi, còn tài khoản công ty thì phải là admin mới
+đăng ký được. Cho em hỏi admin là bên nào để em liên hệ nhờ đăng ký ạ.
+```
+
+| Lỗi | Chỗ sai trong bản AI viết | Cách viết |
+|---|---|---|
+| Chia mục như tài liệu | Ba tiêu đề in đậm, mỗi mục một danh sách | Viết văn xuôi, nối ý bằng "vì vậy", "thực ra", "còn". Người đọc lướt một lần trên điện thoại là hiểu. |
+| Kể hết những gì tra được | So sánh hai gói, thời gian duyệt, máy nào không bị giới hạn | Bỏ đi. Người phụ trách hỏi tới thì trả lời sau. |
+| Link tới trang chung rồi dặn chọn tiếp | "Vào https://ci.example.com/plans rồi chọn một trong hai gói" | Tìm link vào thẳng trang cần thao tác, để người đọc bấm một lần là tới. |
+| Nhờ mà không nói đã thử gì | "Nhờ admin đăng ký giúp." | Nói đã thử tới đâu và vướng ở đâu, rồi hỏi một câu cụ thể: "Cho em hỏi admin là bên nào". |
+| Nhận việc thay người gửi | "Phần mô tả nhu cầu trong đơn thì mình viết." | Chỉ ghi việc mà người gửi đã nói là sẽ làm. |
+| Xưng hô không hợp người nhận | "Mọi người ơi", "mình", trong khi người gửi nhắn cho các anh trong team | Xưng hô tuỳ ngữ cảnh: ai gửi, gửi cho ai, ở kênh nào. Ở ví dụ này là "Các anh ơi" và "em". Nhắn cho người khác thì đổi theo, đừng lấy một kiểu dùng cho mọi tin nhắn. |
+
+Người gửi đã viết nháp thì sửa trên bản nháp đó: giữ thứ tự ý và cách nói của họ, sửa chính tả, thêm phần còn thiếu. Câu nói thẳng về ảnh hưởng như "không thể ổn định như build trên CI được" thì giữ nguyên, đừng làm nhẹ đi.
 
 ## Thời gian và số
 

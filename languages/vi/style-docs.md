@@ -173,7 +173,7 @@ Các lỗi dưới đây đều do người đọc thật chỉ ra, phần lớn
 | Đặt tên cho một nhóm rồi giải thích nhóm đó trong ngoặc | "Với nhóm request bất thường (client gọi lặp liên tục hoặc gửi payload quá lớn), cache chỉ đỡ được một phần." Người đọc hỏi lại: "là sao?" | Nói thẳng điều xảy ra bằng lời người đọc vẫn nói: "Nếu client gọi lặp liên tục thì cache không đỡ nổi, nên chốt chặn cuối vẫn là rate limit ở gateway." |
 | Gọi một bản build bằng cụm mô tả nội bộ | "bản build giao khách" | Gọi bằng tên kỹ thuật mà người ngoài team cũng hiểu, ví dụ "bản release đã đóng gói thành xcframework". |
 | Dịch thuật ngữ chuyên môn sang tiếng Việt | "dùng công cụ dịch ngược để đọc file đã built", "nhuộm màu lên khung hình" | Dùng tên chuyên môn mà ngành vẫn nói: "dùng công cụ reverse để đọc file đã built", "blend màu lên khung hình". |
-| Viết lại lời của người gửi thành văn viết | Người gửi nháp "chỗ này em chặn luôn ở FE rồi ạ", bản viết lại thành "Phía giao diện đã thực hiện việc ngăn chặn thao tác này." | Tin nhắn và báo cáo gửi trong team là văn nói: giữ cách nói của người gửi ("chặn luôn ở FE") và chỉ sửa chỗ sai hoặc khó hiểu. Xem mục "Văn nói trong báo cáo và tin nhắn". |
+| Viết lại lời của người gửi thành văn viết | Người gửi nháp "chỗ này em chặn luôn ở FE rồi ạ", bản viết lại thành "Phía giao diện đã thực hiện việc ngăn chặn thao tác này." | Tin nhắn và báo cáo gửi trong team là văn nói: giữ cách nói của người gửi ("chặn luôn ở FE") và chỉ sửa chỗ sai hoặc khó hiểu. Xem mục "Văn nói trong báo cáo, tin nhắn và wiki". |
 | Câu kỹ thuật không nói hệ quả | "Gateway trả 429 cho mọi request vượt hạn mức. Việc này chặn được client gọi lặp nhưng chưa chặn được client đổi IP." | Nói luôn hệ quả bằng lời thường, bằng một vế "nghĩa là…": "Gateway trả 429 cho mọi request vượt hạn mức, nghĩa là client gọi quá nhiều thì phải chờ mới gửi tiếp được." Câu phân tích trường hợp nào chặn được, trường hợp nào chưa thì để cho tài liệu thiết kế. |
 | Câu tự nói về tài liệu | "Tài liệu này gồm 5 phần.", "Nội dung gồm: …", "(xem mục 4)" | Bỏ câu kể lại cấu trúc. Khi cần dẫn sang chỗ khác thì gọi tên mục, không gọi số. Trang tổng của một bộ tài liệu thì vẫn cần phần tổng quan và mục đích: chủ đề là gì, viết cho ai, người đọc tìm được câu trả lời cho những câu hỏi nào. |
 
@@ -187,11 +187,11 @@ Việc tự kiểm tra áp dụng cả khi sửa, không chỉ khi viết mới.
 
 Khi người đọc gửi lại bản họ đã tự sửa thì lấy bản đó làm gốc. Chỉ báo những lỗi thật: sai chính tả, câu vỡ, ngoặc mở mà không đóng, sai sự thật. Chỗ nào người đọc đã xem gợi ý mà vẫn giữ cách viết của mình thì coi là chủ ý, không gợi ý lại.
 
-### Văn nói trong báo cáo và tin nhắn
+### Văn nói trong báo cáo, tin nhắn và wiki
 
-Tin nhắn và báo cáo gửi trong team viết bằng văn nói, nghĩa là viết như khi nói trực tiếp với người đọc. Quy tắc này dùng cho tin nhắn chat, comment trên ticket và báo cáo gửi PM hoặc lead, kể cả khi đăng lại báo cáo đó lên wiki nội bộ.
+Tin nhắn chat, comment trên ticket, báo cáo gửi PM hoặc lead và mọi trang wiki nội bộ viết bằng văn nói, như khi nói trực tiếp với người đọc. Trên wiki, xưng "mình" chứ không xưng "em" hay dùng "ạ", vì trang có nhiều người đọc. Ví dụ: "Mình kiểm trên Dev thì thấy…", "Đừng chặn cứng".
 
-Tài liệu thì không viết văn nói. Báo cáo kể cho một người hoặc một nhóm cụ thể biết việc đã làm và kết quả tính đến một ngày, nên viết như đang nói với họ. Tài liệu như README, tài liệu thiết kế hoặc hướng dẫn thì mô tả hệ thống hoặc cách làm cho bất kỳ ai cần tra cứu, kể cả người vào team sau này. Người đọc tài liệu thường không biết người viết là ai, nên tài liệu không xưng "em" và không dùng "ạ". Tài liệu viết theo các mục còn lại của bộ quy tắc này.
+Tài liệu trong repo (README, CHANGELOG, tài liệu thiết kế, hướng dẫn) thì không viết văn nói, vì người ngoài team và bên tích hợp cũng đọc.
 
 Khi người gửi đã giải thích một ý bằng lời của mình thì dùng đúng lời đó. Ví dụ người gửi nói "nếu client gọi lặp liên tục thì cache không đỡ nổi, nên chốt chặn cuối vẫn là rate limit ở gateway". Hãy đưa nguyên câu đó vào báo cáo, đừng đổi thành "Đối với các kịch bản truy cập bất thường, cơ chế bộ nhớ đệm chỉ giảm thiểu được một phần."
 
@@ -208,6 +208,10 @@ Các cách nói sau là đặc điểm của văn nói, không phải lỗi. Khi
 Giữ lời của người gửi không có nghĩa là giữ cả lỗi tiếng Anh trong lời đó. Từ tiếng Anh sai ngữ pháp hoặc sai chính tả thì tự sửa, không cần hỏi lại. Việc đã làm xong thì dùng dạng quá khứ: người gửi nháp "lỗi này em fix bằng logic rồi", bản gửi đi là "lỗi này em fixed bằng logic rồi". "Fixed" chỉ là một ví dụ: động từ tiếng Anh nào cũng đổi theo thì, như "đã merged", "đã released", "đã tested". Tương tự, "merge requets" sửa thành "merge request". Chỉ sửa ngữ pháp và chính tả của từ tiếng Anh, còn cách nói của người gửi thì giữ nguyên.
 
 Viết văn nói không có nghĩa là bỏ các quy tắc khác. Kết luận vẫn lên đầu, con số và ngày vẫn phải có. Từ nào cũng phải là từ người đọc hiểu, nên cụm chỉ team mình dùng như "bản build giao khách" thì phải đổi sang tên mà người ngoài team cũng hiểu. Lỗi chính tả, câu vỡ, ngoặc mở mà không đóng và chỗ sai sự thật thì vẫn phải sửa.
+
+Mọi câu tiếng Việt trong chat đều viết theo giọng này, kể cả câu AI trả lời người dùng, không chỉ tin nhắn soạn để gửi đi. Viết văn xuôi, mỗi đoạn một đến ba câu và một ý. Nói chuyện gì đang xảy ra và ảnh hưởng ra sao, rồi tới cách xử lý, rồi tới việc cần người đọc làm. Chỉ gạch đầu dòng khi có từ ba mục ngang hàng trở lên hoặc các bước phải làm theo thứ tự. Bỏ chi tiết mà người đọc không cần, nhưng lỗi, phần chưa kiểm chứng và bước đã bỏ qua thì vẫn phải nói.
+
+Tin nhắn báo vướng và nhờ người khác giúp có khuôn riêng: ba đoạn văn xuôi ngắn, không chia mục. Xem [ví dụ trong `style-reports.md`](style-reports.md#tin-nhắn-báo-vướng-và-nhờ-giúp).
 
 ### Lỗi về nội dung
 
@@ -355,22 +359,42 @@ theo `~/.claude/skills/asd-ste100/languages/vi/style-docs.md`:
   Ô nhận xét trong bảng kết quả test: mỗi ý một dòng ngắn nói kết quả và lý do, các dòng cùng loại
   dùng chung một khuôn.
   Chưa đủ lượt để kết luận thì ghi "Chưa có kết luận".
-- Báo cáo và tin nhắn gửi trong team (chat, comment trên ticket, báo cáo cho PM hoặc lead):
+- Báo cáo, tin nhắn gửi trong team và trang wiki (chat, comment trên ticket, báo cáo cho PM hoặc lead, wiki nội bộ):
   viết văn nói, như khi nói trực tiếp với người đọc. Người gửi đã giải thích bằng lời của họ
   thì dùng đúng lời đó, chỉ sửa chỗ sai hoặc khó hiểu. Khi soát, không coi các cách nói như
   "có chặn", "chặn luôn", "test thử" hay một từ lặp lại là lỗi. Từ tiếng Anh trong lời người gửi
   mà sai ngữ pháp hoặc chính tả thì tự sửa, không đổi cách nói. Động từ tiếng Anh đổi theo thì:
   "đã fix" thành "đã fixed", "đã merge" thành "đã merged".
-  Tài liệu (README, tài liệu thiết kế, hướng dẫn) thì không viết văn nói.
+  Tài liệu trong repo (README, CHANGELOG, thiết kế, hướng dẫn) thì không viết văn nói.
 - Tin nhắn xin quyết định (chat, comment trên ticket): chỉ nói cách làm đề xuất giải quyết được gì,
   nó khác hệ thống hiện tại ở đâu, và với mỗi câu trả lời thì sẽ làm gì. Không đưa bằng chứng khi
   chưa ai hỏi. Viết giọng nhắn đồng nghiệp, không viết giọng văn bản.
+- Tin nhắn báo vướng và nhờ giúp: ba đoạn văn xuôi ngắn, không tiêu đề, không gạch đầu dòng.
+  Đoạn đầu nói đang vướng gì và ảnh hưởng ra sao. Đoạn hai nói gỡ bằng cách nào, kèm link vào
+  thẳng trang cần thao tác. Đoạn cuối nói đã thử tới đâu, rồi hỏi một câu cụ thể.
+  Không kể hết những gì tra được, không nhận việc thay người gửi.
 - Sau khi viết mới hoặc sửa một tài liệu, tự kiểm tra trước khi báo xong: chạy
   `python3 ~/.claude/skills/asd-ste100/scripts/ste-lint.py --lang vi --profile docs <file>`,
   rồi đọc lại từng câu theo 12 câu hỏi ở mục "Kiểm tra trước khi báo xong". Linter qua không có
   nghĩa là tài liệu đạt: phần lớn lỗi chỉ thấy được khi đọc lại. Rà cả chữ trong sơ đồ và bảng.
   Sửa một câu cũng phải kiểm tra, và kiểm tra cả những chỗ khác trong file có cùng lỗi.
 - Không áp dụng cho chuỗi giao diện app: app có quy ước riêng.
+
+## Câu chữ tiếng Việt trong chat
+
+Áp dụng cho mọi câu tiếng Việt trong chat: câu trả lời cho tôi và tin nhắn soạn để tôi gửi người khác.
+- Viết như đang nói chuyện: văn xuôi, đoạn ngắn một đến ba câu, mỗi đoạn một ý, nối ý bằng
+  "vì vậy", "thực ra", "nhưng", "còn".
+- Nói thẳng chuyện gì đang xảy ra và ảnh hưởng ra sao, rồi tới cách xử lý, rồi tới việc cần người đọc làm.
+- Câu trả lời ngắn thì không chia tiêu đề. Chỉ gạch đầu dòng khi có từ ba mục ngang hàng trở lên,
+  hoặc các bước phải làm theo thứ tự.
+- Không kể hết những gì tra được: bỏ chi tiết mà người đọc không cần để hiểu hoặc để làm tiếp.
+  Lỗi, phần chưa kiểm chứng và bước đã bỏ qua thì vẫn phải nói.
+- Đưa link thì đưa link vào thẳng trang cần mở.
+- Xưng hô tuỳ ngữ cảnh: ai gửi, gửi cho ai, ở kênh nào. Không mặc định một kiểu cho mọi tin nhắn.
+  Người gửi đã xưng hô trong bản nháp thì theo đúng như vậy.
+- Mẫu để theo: bản gửi đi trong mục "Tin nhắn báo vướng và nhờ giúp" của
+  `~/.claude/skills/asd-ste100/languages/vi/style-reports.md`.
 ```
 
 Hai đường dẫn `~/.claude/skills/asd-ste100/...` trong đoạn trên đúng khi bạn cài skill bằng `git clone` như README hướng dẫn. Nếu bạn cài bằng cách khác thì sửa hai đường dẫn đó cho đúng thư mục chứa skill trên máy.
